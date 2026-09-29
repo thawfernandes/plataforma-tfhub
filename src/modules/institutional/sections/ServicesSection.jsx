@@ -44,7 +44,7 @@ export default function ServicesSection({ services }) {
             <p className={styles.sectionEyebrow}>Serviços</p>
             <h2 className={styles.sectionTitle}>Projetos desenvolvidos para você</h2>
             <p className={styles.sectionSubtitle}>
-              Soluções personalizadas com 50% de entrada e entrega planejada.
+              Soluções personalizadas com alta tecnologia, segurança e entrega planejada.
             </p>
           </div>
           <Link to="/servicos" className={styles.seeAll}>
@@ -104,7 +104,7 @@ export default function ServicesSection({ services }) {
             fontSize: '0.85rem',
             color: 'var(--text-secondary)'
           }}>
-            💡 <strong>Como funciona:</strong> Após análise, enviamos uma proposta formal. Projetos aprovados exigem 50% de entrada para início do desenvolvimento.
+            💡 <strong>Como funciona:</strong> Após análise e aprovação da proposta, o pagamento integral (100%) viabiliza o início imediato do desenvolvimento e entrega do projeto com garantia e suporte.
           </div>
         </div>
       </Modal>

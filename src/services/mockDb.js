@@ -282,7 +282,7 @@ const INITIAL_SETTINGS = {
     '✓ Suporte especializado',
     '✓ Tecnologia & Design moderno'
   ],
-  contractText: 'CONTRATO DE PRESTAÇÃO DE SERVIÇOS E LICENCIAMENTO DE SOFTWARE\n\n1. OBJETO\nO presente contrato tem por objeto o licenciamento de uso do software comercialmente denominado "TF Arrecada+" ou outros produtos comercializados pela TF Hub, além de serviços associados.\n\n2. PAGAMENTO E VALORES\nO licenciamento ou serviço é concedido mediante o pagamento do valor acordado nas políticas comerciais. Para projetos personalizados ou sob demanda, trabalhamos com 50% do valor antecipado como sinal de entrada, e os 50% restantes pagos na entrega do serviço ou conforme combinado entre as partes.\n\n3. SUPORTE E ATUALIZAÇÕES\nO licenciado terá direito a suporte técnico pelo período acordado no ato da compra para instalação e configuração do software. Atualizações futuras corretivas e de segurança serão disponibilizadas na Área do Cliente.\n\n4. PROPRIEDADE INTELECTUAL\nTodos os direitos de propriedade intelectual sobre o software ou criativos desenvolvidos permanecem sob titularidade exclusiva da TF Hub, sendo concedida apenas uma licença de uso individual ao cliente.',
+  contractText: 'CONTRATO DE PRESTAÇÃO DE SERVIÇOS E LICENCIAMENTO DE SOFTWARE\n\n1. OBJETO\nO presente contrato tem por objeto o licenciamento de uso do software comercialmente denominado "TF Arrecada+" ou outros produtos e sistemas comercializados pela TF Hub, além de serviços associados de tecnologia e design.\n\n2. PAGAMENTO E VALORES\nO licenciamento do software ou contratação de serviço é concedido mediante o pagamento integral de 100% do valor acordado nas políticas comerciais. A liberação imediata dos acessos, credenciais de uso, links de sistema, arquivos para download ou o início dos serviços personalizados ocorre exclusivamente após a confirmação integral (100%) do pagamento.\n\n3. SUPORTE E ATUALIZAÇÕES\nO licenciado terá direito a suporte técnico pelo período acordado no ato da compra para instalação, configuração e esclarecimento de dúvidas. Atualizações futuras corretivas e de segurança serão disponibilizadas na Área do Cliente.\n\n4. PROPRIEDADE INTELECTUAL\nTodos os direitos de propriedade intelectual sobre os códigos-fonte, designs e sistemas desenvolvidos permanecem sob titularidade exclusiva da TF Hub, sendo concedida uma licença de uso individual ao cliente.',
   resendApiKey: '',
   resendSenderEmail: 'noreply@tfhub.com.br',
   mercadoPagoAccessToken: '',
@@ -397,12 +397,13 @@ class MockDb {
       localStorage.setItem('tf_products', JSON.stringify(INITIAL_PRODUCTS));
     }
 
-    // Safe migration: add new settings properties if they don't exist
+    // Safe migration: add new settings properties or update contractText if it contains old 50% terms
     const currentSettingsData = JSON.parse(localStorage.getItem('tf_settings')) || {};
-    if (!currentSettingsData.contractText || !currentSettingsData.hasOwnProperty('youtubeChannelId')) {
+    if (!currentSettingsData.contractText || currentSettingsData.contractText.includes('50%') || !currentSettingsData.hasOwnProperty('youtubeChannelId')) {
       const mergedSettings = {
         ...INITIAL_SETTINGS,
-        ...currentSettingsData
+        ...currentSettingsData,
+        contractText: INITIAL_SETTINGS.contractText
       };
       localStorage.setItem('tf_settings', JSON.stringify(mergedSettings));
     }

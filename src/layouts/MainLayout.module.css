@@ -4,6 +4,39 @@
   min-height: 100vh;
 }
 
+.topAnnouncementBar {
+  background: linear-gradient(90deg, #181424 0%, #201a35 50%, #181424 100%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  padding: 6px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  z-index: 101;
+  font-weight: 500;
+}
+
+.topAnnouncementLink {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  margin-left: 4px;
+  transition: opacity 0.2s;
+}
+
+.topAnnouncementLink:hover {
+  opacity: 0.8;
+}
+
+:global([data-theme="light"]) .topAnnouncementBar {
+  background: #f1f5f9;
+  border-bottom-color: rgba(212, 175, 55, 0.4);
+  color: #334155;
+}
+
 .header {
   position: sticky;
   top: 0;

@@ -89,6 +89,19 @@ export default function MainLayout() {
 
   return (
     <div className={styles.appContainer}>
+      {/* Top Reassurance & Construction Banner */}
+      <div className={styles.topAnnouncementBar}>
+        <span>🚧 Plataforma TF Hub em constante evolução e melhorias. Dúvidas ou suporte imediato?</span>
+        <a 
+          href="https://wa.me/5562999035313?text=Ol%C3%A1!%20Estou%20no%20site%20da%20TF%20Hub%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida." 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          className={styles.topAnnouncementLink}
+        >
+          Fale com nossa equipe no WhatsApp →
+        </a>
+      </div>
+
       {/* Header / Navbar */}
       <header className={styles.header}>
         <div className={`container ${styles.navWrapper}`}>

@@ -4,23 +4,23 @@ import styles from './SectionShared.module.css';
 const STEPS = [
   {
     number: '01',
-    title: 'Briefing',
-    description: 'Você descreve o projeto, os objetivos e os prazos necessários.'
+    title: 'Briefing & Escolha',
+    description: 'Você escolhe o sistema pronto ou descreve as necessidades do seu projeto.'
   },
   {
     number: '02',
-    title: 'Proposta',
-    description: 'Analisamos e enviamos uma proposta técnica detalhada em até 24h.'
+    title: 'Proposta & Contrato',
+    description: 'Apresentamos a solução ideal com total transparência e contrato digital.'
   },
   {
     number: '03',
-    title: 'Início com 50%',
-    description: 'Com 50% de entrada confirmada, o desenvolvimento começa de imediato.'
+    title: 'Pagamento Integral (100%)',
+    description: 'Com o pagamento confirmado, a liberação e personalização começam de imediato.'
   },
   {
     number: '04',
-    title: 'Entrega',
-    description: 'Você recebe o projeto finalizado e libera os 50% restantes.'
+    title: 'Entrega & Acesso',
+    description: 'Você recebe o produto funcionando com deploy, suporte dedicado e credenciais.'
   }
 ];
 
@@ -61,7 +61,7 @@ export default function HowWeWorkSection() {
         }}>
           <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
             <strong style={{ color: 'var(--success)' }}>✓ Segurança para você:</strong>{' '}
-            A entrada de 50% garante o compromisso mútuo e o cumprimento dos prazos acordados. Contratos formais disponíveis.
+            Pagamento transparente, contrato formal digital e entrega imediata com suporte técnico garantido.
           </p>
         </div>
       </div>
