@@ -3,6 +3,7 @@ import { thumbnailService } from './thumbnailService';
 import { cloudDbService } from './cloudDbService';
 import thawannyImg from '../assets/thawanny.png';
 import fabianaImg from '../assets/fabiana.png';
+import museCoverImg from '../assets/muse-article-cover.jpg';
 
 const INITIAL_MENUS = [
   { id: '1', label: 'Início', path: '/' },
@@ -155,9 +156,62 @@ const INITIAL_SERVICES = [
   }
 ];
 
-// Conteúdo editorial (artigos, tutoriais) — começa vazio.
-// Adicione conteúdo real pelo Painel Administrativo → aba "Conteúdo".
-const INITIAL_CONTENT = [];
+// Conteúdo editorial (artigos, tutoriais)
+const INITIAL_CONTENT = [
+  {
+    id: 'cont_muse_ai',
+    type: 'article',
+    title: 'Muse: a nova IA que todo mundo está comentando — o lado do bem e o lado do mal',
+    body: 'Você já ouviu falar no Muse, a nova inteligência artificial da Meta? Explicamos em palavras simples o que ele faz de verdade, por que tanta gente está empolgada e por que também existe tanta polêmica por aí.',
+    images: [museCoverImg],
+    metadata: {
+      category: 'Inteligência Artificial',
+      readingTime: '4 min',
+      publishedAt: 'Dezembro de 2026',
+      lead: 'Se você abriu o Instagram, o WhatsApp ou o TikTok nos últimos dias e deu de cara com gente falando sobre o "Muse", calma: não é filme de ficção científica. A gente te explica tudo de um jeito bem simples, sem palavras complicadas.',
+      sections: [
+        {
+          heading: 'Afinal, o que é o Muse?',
+          paragraphs: [
+            'Até pouco tempo atrás, a maioria das inteligências artificiais funcionava como um bate-papo: você fazia uma pergunta e ela respondia com um texto. O Muse, lançado pela Meta (a empresa dona do WhatsApp, Instagram e Facebook), vai um passo além.',
+            'Ele é o que chamam de "agente de IA". Na prática, em vez de só te dar uma receita ou uma dica, ele consegue colocar a mão na massa por você: pesquisar preços em várias lojas, organizar sua agenda, resumir tarefas, planejar uma viagem e até conversar por voz direto pelo WhatsApp com um jeito bem natural.',
+            'É como ter um assistente pessoal no bolso que continua trabalhando mesmo depois que você fecha o aplicativo — mas sempre avisando que precisa do seu "ok" antes de fazer coisas importantes, como mandar um e-mail ou fechar uma compra.'
+          ]
+        },
+        {
+          heading: 'Por que todo mundo fala de um "lado do bem" e um "lado do mal"?',
+          paragraphs: [
+            'Como toda novidade gigante na internet, o Muse dividiu opiniões bem rápido. De um lado, tem quem veja um futuro muito mais prático e leve; do outro, tem quem acenda o sinal de alerta por causa de privacidade, segurança e confiança.',
+            'E a verdade é que os dois lados têm pontos bem reais que vale a pena conhecer antes de sair ligando tudo.'
+          ]
+        }
+      ],
+      goodTitle: 'A versão do "bem" (o que ajuda de verdade)',
+      goodPoints: [
+        'Economiza tempo em tarefas chatas: pesquisar preços, comparar opções e organizar sua semana em minutos.',
+        'Ajuda quem tem um pequeno negócio a planejar ideias, responder dúvidas e organizar a rotina sem complicação.',
+        'Conversa por voz bem natural e integrada aos apps que a gente já usa todo dia, como o WhatsApp.',
+        'Pede sua autorização antes de ações sensíveis, como finalizar uma compra ou enviar mensagens importantes.',
+        'Roda em um ambiente virtual isolado criado justamente para tentar proteger melhor os dados de quem usa.'
+      ],
+      badTitle: 'A versão do "mal" (os medos e as polêmicas)',
+      badPoints: [
+        'Polêmica de privacidade com fotos: logo no começo, uma ferramenta de imagem ligada ao Muse deixava usar fotos públicas de perfis do Instagram sem pedir permissão antes — a reação foi tão grande que a Meta precisou recuar e desligar o recurso.',
+        'Atrito com grandes lojas: plataformas como a Amazon chegaram a bloquear o acesso do agente, questionando robôs navegando sozinhos e mexendo em logins de clientes.',
+        'Medo de entregar demais: para ajudar em tudo, o assistente pede conexão com e-mails, agenda, compras e rotina — o que faz muita gente desconfiar sobre quanta informação fica guardada.',
+        'Risco de depender demais e acreditar sem conferir: mesmo a IA mais moderna ainda pode errar preços, horários ou informações.'
+      ],
+      tipsTitle: 'Dicas simples para usar sem dor de cabeça',
+      tips: [
+        'Leia as permissões com calma antes de conectar seu e-mail ou outros aplicativos.',
+        'Nunca passe senhas de banco, dados de cartão sem necessidade ou documentos sigilosos em conversas abertas.',
+        'Confira sempre as configurações de privacidade das suas redes sociais para decidir quem pode usar suas fotos.',
+        'Use a IA como ajudante — não como chefe. Sempre dê uma olhada final antes de pagar, enviar ou publicar qualquer coisa.'
+      ],
+      conclusion: 'No fim das contas, o Muse não é vilão nem herói sozinho. Assim como aconteceu com a internet, o celular e as redes sociais, ele é uma ferramenta poderosa: nas mãos de quem usa com consciência e cuidado, ajuda muito; sem limites, pode dar dor de cabeça. A melhor receita continua sendo curiosidade com pé no chão.'
+    }
+  }
+];
 
 const INITIAL_PORTFOLIO = [
   {
@@ -168,8 +222,8 @@ const INITIAL_PORTFOLIO = [
     client: 'Fé Menina Modas',
     description: 'Loja online desenvolvida com foco em identidade visual elegante, experiência de compra intuitiva e design moderno.',
     technologies: ['React', 'Vite', 'Vanilla CSS', 'Responsive Design'],
-    images: [thumbnailService.getWebsiteScreenshot('https://femenina-loja.lovable.app/')],
-    link: 'https://femenina-loja.lovable.app/',
+    images: [thumbnailService.getWebsiteScreenshot('https://femenina-loja.vercel.app/')],
+    link: 'https://femenina-loja.vercel.app/',
     featured: true,
     year: 2026,
     status: 'Concluído',
@@ -364,6 +418,12 @@ class MockDb {
     } else {
       let changed = false;
       const updatedPort = currentPortfolio.map(p => {
+        // Ensure Fé Menina updated Vercel link
+        if (p.id === 'port_femenina' && p.link !== 'https://femenina-loja.vercel.app/') {
+          p.link = 'https://femenina-loja.vercel.app/';
+          p.images = [thumbnailService.getWebsiteScreenshot('https://femenina-loja.vercel.app/')];
+          changed = true;
+        }
         // Ensure Ranchão de Palha address
         if (p.id === 'port_ranchao_palha') {
           p.address = '398 Av. Goiás';
@@ -439,12 +499,23 @@ class MockDb {
       localStorage.setItem('tf_portfolio', JSON.stringify(storedPort));
     }
 
-    // Remove fictional article/video content (cont_1, cont_2)
+    // Remove fictional article/video content (cont_1, cont_2) and seed Muse AI article if missing
     const storedContent = JSON.parse(localStorage.getItem('tf_content')) || [];
-    const hasOldContent = storedContent.some(c => c.id === 'cont_1' || c.id === 'cont_2');
-    if (hasOldContent) {
-      const cleanedContent = storedContent.filter(c => c.id !== 'cont_1' && c.id !== 'cont_2');
-      localStorage.setItem('tf_content', JSON.stringify(cleanedContent));
+    let updatedContent = storedContent.filter(c => c.id !== 'cont_1' && c.id !== 'cont_2');
+    let contentChanged = updatedContent.length !== storedContent.length;
+    const museArticle = INITIAL_CONTENT.find(c => c.id === 'cont_muse_ai');
+    if (museArticle) {
+      const existingMuseIdx = updatedContent.findIndex(c => c.id === 'cont_muse_ai');
+      if (existingMuseIdx === -1) {
+        updatedContent = [museArticle, ...updatedContent];
+        contentChanged = true;
+      } else if (updatedContent[existingMuseIdx].images?.[0] !== museCoverImg) {
+        updatedContent[existingMuseIdx] = museArticle;
+        contentChanged = true;
+      }
+    }
+    if (contentChanged) {
+      localStorage.setItem('tf_content', JSON.stringify(updatedContent));
     }
 
     // Remove fictional testimonial (id '1')

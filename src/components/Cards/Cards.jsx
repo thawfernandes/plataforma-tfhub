@@ -187,7 +187,7 @@ export function PortfolioCard({ project, onLearnMore }) {
 // ─── ContentCard ─────────────────────────────────────────────────────────────
 // Detecta automaticamente se é vídeo ou artigo, e se é vídeo do YouTube
 
-export function ContentCard({ item, onPlayVideo }) {
+export function ContentCard({ item, onPlayVideo, onReadArticle }) {
   const isVideo = item.type === 'video';
   // Videos synced from YouTube have IDs that start with 'yt_'
   const isYouTube = isVideo && item.id?.startsWith('yt_');
@@ -206,15 +206,23 @@ export function ContentCard({ item, onPlayVideo }) {
       window.open(getYouTubeLink(), '_blank', 'noopener,noreferrer');
     } else if (isVideo) {
       onPlayVideo?.(item);
+    } else {
+      onReadArticle?.(item);
     }
   };
 
+  const typeLabel = isVideo ? 'Vídeo' : (item.type === 'article' ? 'Artigo' : item.type);
+
   return (
-    <article className={styles.contentCard}>
+    <article
+      className={styles.contentCard}
+      onClick={!isVideo && onReadArticle ? handleClick : undefined}
+      style={{ cursor: isVideo || onReadArticle ? 'pointer' : 'default' }}
+    >
       <div
         className={styles.contentImageWrapper}
         onClick={isVideo ? handleClick : undefined}
-        style={{ cursor: isVideo ? 'pointer' : 'default' }}
+        style={{ cursor: isVideo || onReadArticle ? 'pointer' : 'default' }}
       >
         <img src={item.images?.[0]} alt={item.title} className={styles.contentImage} loading="lazy" />
         {isVideo && (
@@ -231,7 +239,7 @@ export function ContentCard({ item, onPlayVideo }) {
             YouTube
           </span>
         ) : (
-          <span className={styles.contentTypeBadge}>{isVideo ? 'Vídeo' : item.type}</span>
+          <span className={styles.contentTypeBadge}>{typeLabel}</span>
         )}
       </div>
 
@@ -244,6 +252,11 @@ export function ContentCard({ item, onPlayVideo }) {
         <div style={{ marginTop: '0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
           {!isVideo && item.metadata?.readingTime && (
             <span className={styles.readingTime}>{item.metadata.readingTime} de leitura</span>
+          )}
+          {!isVideo && onReadArticle && (
+            <span style={{ fontSize: '0.78rem', color: 'var(--accent)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+              Ler artigo →
+            </span>
           )}
           {isVideo && item.metadata?.duration && (
             <span className={styles.readingTime}>{item.metadata.duration}</span>

@@ -121,13 +121,12 @@ export default function ContactSection() {
     {
       id: 'tiktok',
       name: 'TikTok',
-      handle: 'Em breve',
-      url: null,
+      handle: '@tf.hub.design',
+      url: 'https://www.tiktok.com/@tf.hub.design',
       icon: <TikTokIcon />,
-      btnText: 'Em breve',
-      isNewTab: false,
-      className: styles.tiktokCard,
-      disabled: true
+      btnText: 'Seguir perfil',
+      isNewTab: true,
+      className: styles.tiktokCard
     }
   ];
 

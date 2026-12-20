@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { ContentCard, Modal } from '../../../components/index';
+import ArticleReaderModal from '../../../components/ArticleReaderModal/ArticleReaderModal';
 import styles from './SectionShared.module.css';
 
 export default function ContentSection({ content }) {
   const [playing, setPlaying] = useState(null);
+  const [readingArticle, setReadingArticle] = useState(null);
   const latest = content.slice(0, 3);
 
   return (
@@ -39,11 +41,18 @@ export default function ContentSection({ content }) {
                 key={item.id}
                 item={item}
                 onPlayVideo={setPlaying}
+                onReadArticle={setReadingArticle}
               />
             ))}
           </div>
         )}
       </div>
+
+      {/* Article Reader Modal */}
+      <ArticleReaderModal
+        article={readingArticle}
+        onClose={() => setReadingArticle(null)}
+      />
 
       {/* Video Player Modal */}
       <Modal

@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { mockDb } from '../../../services/mockDb';
 import { youtubeService } from '../../../services/youtubeService';
-import { FileText, Play, Eye } from 'lucide-react';
+import { Play, BookOpen } from 'lucide-react';
+import ArticleReaderModal from '../../../components/ArticleReaderModal/ArticleReaderModal';
 
 export default function ContentHubView() {
   const [contents, setContents] = useState([]);
   const [selectedVideo, setSelectedVideo] = useState(null);
+  const [selectedArticle, setSelectedArticle] = useState(null);
 
   const loadContent = async () => {
     const articles = mockDb.get('content') || [];
@@ -25,11 +27,17 @@ export default function ContentHubView() {
   }, []);
 
   return (
-    <div className="container" style={{ paddingTop: 'var(--spacing-xl)' }}>
+    <div className="container" style={{ paddingTop: 'var(--spacing-lg)' }}>
       <div style={{ textAlign: 'center', marginBottom: 'var(--spacing-xl)' }}>
         <h1 style={{ fontSize: '2.5rem', fontWeight: 800 }}>Centro de Conteúdo</h1>
         <p style={{ color: 'var(--text-secondary)' }}>Aprenda com nossos tutoriais, notícias, guias e vídeos explicativos.</p>
       </div>
+
+      {/* Article Reader Modal */}
+      <ArticleReaderModal
+        article={selectedArticle}
+        onClose={() => setSelectedArticle(null)}
+      />
 
       {selectedVideo && (
         <div style={{
@@ -64,7 +72,12 @@ export default function ContentHubView() {
         gap: 'var(--spacing-lg)'
       }}>
         {contents.map(item => (
-          <div key={item.id} className="card" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+          <div
+            key={item.id}
+            className="card"
+            style={{ display: 'flex', flexDirection: 'column', height: '100%', cursor: 'pointer' }}
+            onClick={() => item.type === 'video' ? setSelectedVideo(item) : setSelectedArticle(item)}
+          >
             <img 
               src={item.images[0]} 
               alt={item.title} 
@@ -72,21 +85,39 @@ export default function ContentHubView() {
             />
             <div style={{ padding: 'var(--spacing-sm) 0', display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
               <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--accent)', textTransform: 'uppercase' }}>
-                {item.type === 'video' ? 'Vídeo' : 'Artigo'}
+                {item.type === 'video' ? 'Vídeo' : (item.metadata?.category || 'Artigo')}
               </span>
               <h3 style={{ margin: 'var(--spacing-xs) 0' }}>{item.title}</h3>
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', flexGrow: 1 }}>{item.body}</p>
               
-              <div style={{ marginTop: 'var(--spacing-md)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ marginTop: 'var(--spacing-md)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                 {item.type === 'video' ? (
-                  <button className="btn btn-primary btn-sm" onClick={() => setSelectedVideo(item)}>
+                  <button
+                    className="btn btn-primary btn-sm"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedVideo(item);
+                    }}
+                  >
                     <Play size={16} />
                     <span>Assistir Vídeo</span>
                   </button>
                 ) : (
-                  <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-                    Tempo de leitura: {item.metadata.readingTime || '5 min'}
-                  </span>
+                  <>
+                    <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+                      Tempo de leitura: {item.metadata?.readingTime || '4 min'}
+                    </span>
+                    <button
+                      className="btn btn-primary btn-sm"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedArticle(item);
+                      }}
+                    >
+                      <BookOpen size={15} />
+                      <span>Ler Artigo</span>
+                    </button>
+                  </>
                 )}
               </div>
             </div>

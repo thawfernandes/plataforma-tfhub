@@ -180,7 +180,31 @@
   box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
 }
 
-/* TikTok (Disabled) Card */
+/* TikTok Card */
+.tiktokCard .iconWrapper {
+  background: var(--bg-tertiary);
+  color: #f1eff8;
+}
+:global([data-theme="light"]) .tiktokCard .iconWrapper {
+  color: #0f172a;
+}
+.tiktokCard:hover {
+  border-color: #25f4ee;
+  box-shadow: -4px 6px 24px rgba(37, 244, 238, 0.2), 4px 6px 24px rgba(254, 44, 85, 0.22);
+}
+.tiktokCard:hover .iconWrapper {
+  background: linear-gradient(135deg, #25f4ee 0%, #111111 50%, #fe2c55 100%);
+  color: #ffffff;
+  border-color: transparent;
+}
+.tiktokCard:hover .btn {
+  background: linear-gradient(135deg, #0f172a 0%, #fe2c55 100%);
+  border-color: #fe2c55;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(254, 44, 85, 0.35);
+}
+
+/* Disabled State */
 .disabled {
   opacity: 0.65;
   cursor: not-allowed;
@@ -190,8 +214,4 @@
   color: var(--text-muted) !important;
   border-color: var(--border-color) !important;
   pointer-events: none;
-}
-.tiktokCard .iconWrapper {
-  background: var(--bg-tertiary);
-  color: var(--text-muted);
 }

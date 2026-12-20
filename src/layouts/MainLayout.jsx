@@ -12,10 +12,21 @@ export default function MainLayout() {
   const [menus, setMenus] = useState([]);
   const [footer, setFooter] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { user, logout } = useContext(AuthContext);
   const { cartItems } = useContext(CartContext);
   const navigate = useNavigate();
   const location = useLocation();
+  const isHomePage = location.pathname === '/';
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 30);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     // Dynamic loading from local mock DB
@@ -89,21 +100,23 @@ export default function MainLayout() {
 
   return (
     <div className={styles.appContainer}>
-      {/* Top Reassurance & Construction Banner */}
-      <div className={styles.topAnnouncementBar}>
-        <span>🚧 Plataforma TF Hub em constante evolução e melhorias. Dúvidas ou suporte imediato?</span>
-        <a 
-          href="https://wa.me/5562999035313?text=Ol%C3%A1!%20Estou%20no%20site%20da%20TF%20Hub%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida." 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          className={styles.topAnnouncementLink}
-        >
-          Fale com nossa equipe no WhatsApp →
-        </a>
-      </div>
+      {/* Fixed Transparent Top Panel */}
+      <div className={`${styles.topPanel} ${scrolled ? styles.topPanelScrolled : ''}`}>
+        {/* Top Reassurance & Construction Banner */}
+        <div className={styles.topAnnouncementBar}>
+          <span>🚧 Plataforma TF Hub em constante evolução e melhorias. Dúvidas ou suporte imediato?</span>
+          <a 
+            href="https://wa.me/5562999035313?text=Ol%C3%A1!%20Estou%20no%20site%20da%20TF%20Hub%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida." 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className={styles.topAnnouncementLink}
+          >
+            Fale com nossa equipe no WhatsApp →
+          </a>
+        </div>
 
-      {/* Header / Navbar */}
-      <header className={styles.header}>
+        {/* Header / Navbar */}
+        <header className={styles.header}>
         <div className={`container ${styles.navWrapper}`}>
           <Link 
             to="/" 
@@ -165,7 +178,8 @@ export default function MainLayout() {
             </button>
           </div>
         </div>
-      </header>
+        </header>
+      </div>
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
@@ -203,7 +217,7 @@ export default function MainLayout() {
       )}
 
       {/* Main Page Content */}
-      <main className={styles.main}>
+      <main className={`${styles.main} ${!isHomePage ? styles.mainWithOffset : ''}`}>
         <Outlet />
       </main>
 
