@@ -24,7 +24,7 @@ export default function HeroSection({ settings }) {
   const [paused, setPaused] = useState(false);
   const [ended, setEnded] = useState(false);
 
-  const videoSrc = `${import.meta.env.BASE_URL}tf-hub-intro.mp4?v=2`;
+  const videoSrc = `${import.meta.env.BASE_URL}tf-hub-intro.mp4?v=3`;
 
   const toggleMute = () => {
     const videoEl = videoRef.current;
