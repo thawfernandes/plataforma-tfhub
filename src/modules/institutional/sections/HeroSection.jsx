@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ShoppingBag, MessageSquare, Volume2, VolumeX, Pause, Play, RotateCcw } from 'lucide-react';
+import { ShoppingBag, MessageSquare, Pause, Play, RotateCcw } from 'lucide-react';
 import { Button } from '../../../components/index';
 import heroCosmicBg from '../../../assets/hero-cosmic-bg.jpg';
 import styles from './HeroSection.module.css';
@@ -20,27 +20,10 @@ export default function HeroSection({ settings }) {
   ];
 
   const videoRef = useRef(null);
-  const [muted, setMuted] = useState(true);
   const [paused, setPaused] = useState(false);
   const [ended, setEnded] = useState(false);
 
-  const videoSrc = `${import.meta.env.BASE_URL}tf-hub-intro.mp4?v=3`;
-
-  const toggleMute = () => {
-    const videoEl = videoRef.current;
-    if (!videoEl) return;
-    const nextMuted = !muted;
-    videoEl.muted = nextMuted;
-    setMuted(nextMuted);
-    if (!nextMuted && (videoEl.paused || ended)) {
-      if (ended) {
-        videoEl.currentTime = 0;
-        setEnded(false);
-      }
-      videoEl.play().catch(() => {});
-      setPaused(false);
-    }
-  };
+  const videoSrc = `${import.meta.env.BASE_URL}tf-hub-intro.mp4?v=4`;
 
   const togglePlay = () => {
     const videoEl = videoRef.current;
@@ -104,7 +87,7 @@ export default function HeroSection({ settings }) {
           className={styles.bgVideo}
           src={videoSrc}
           autoPlay
-          muted={muted}
+          muted
           playsInline
           preload="auto"
           onEnded={handleVideoEnded}
@@ -113,17 +96,8 @@ export default function HeroSection({ settings }) {
         <div className={styles.videoTopScrim} aria-hidden="true" />
         <div className={styles.videoBottomScrim} aria-hidden="true" />
 
-        {/* Subtle playback controls */}
+        {/* Subtle playback control */}
         <div className={styles.videoControls}>
-          <button
-            type="button"
-            className={styles.controlBtn}
-            onClick={toggleMute}
-            aria-label={muted ? 'Ativar som do vídeo' : 'Silenciar vídeo'}
-          >
-            {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
-            <span>{muted ? 'Som' : 'Ligado'}</span>
-          </button>
           <button
             type="button"
             className={styles.controlBtn}
