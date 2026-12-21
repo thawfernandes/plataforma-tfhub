@@ -1,78 +1,130 @@
 .hero {
   position: relative;
-  min-height: 100vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
   overflow: hidden;
-  padding: 9rem 0 4rem;
+  padding: 0 0 4rem;
+  background-color: var(--bg-primary);
 }
 
-/* Animated grid background */
-.grid {
+/* Full-bleed TF Hub logo video stage — sits cleanly under the transparent header */
+.videoStage {
+  position: relative;
+  width: 100%;
+  height: clamp(360px, 68vh, 700px);
+  overflow: hidden;
+  background-color: #050408;
+}
+
+.bgVideo {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(124, 58, 237, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(124, 58, 237, 0.04) 1px, transparent 1px);
-  background-size: 60px 60px;
-  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  display: block;
 }
 
-/* Glow orbs */
-.orb {
+/* Subtle top fade so the transparent header stays crisp over clouds/lightning */
+.videoTopScrim {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
+  inset: 0 0 auto 0;
+  height: 180px;
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 4, 8, 0.68) 0%,
+    rgba(5, 4, 8, 0.22) 55%,
+    transparent 100%
+  );
   pointer-events: none;
-  animation: float 8s ease-in-out infinite;
-}
-.orb1 {
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.18) 0%, transparent 70%);
-  top: -200px;
-  left: -150px;
-  animation-delay: 0s;
-}
-.orb2 {
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(244, 114, 182, 0.1) 0%, transparent 70%);
-  bottom: -100px;
-  right: -100px;
-  animation-delay: -4s;
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50%       { transform: translateY(-30px) scale(1.05); }
+/* Smooth bottom fade blending the video seamlessly into the page background */
+.videoBottomScrim {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 34%;
+  background: linear-gradient(
+    to top,
+    var(--bg-primary) 0%,
+    rgba(12, 11, 16, 0.65) 40%,
+    transparent 100%
+  );
+  pointer-events: none;
 }
 
+:global([data-theme="light"]) .videoBottomScrim {
+  background: linear-gradient(
+    to top,
+    var(--bg-primary) 0%,
+    rgba(250, 249, 252, 0.62) 38%,
+    transparent 100%
+  );
+}
+
+/* Subtle playback controls anchored in bottom-right of the video */
+.videoControls {
+  position: absolute;
+  bottom: 2.25rem;
+  right: 1.75rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.controlBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 34px;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  background: rgba(12, 11, 16, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.controlBtn:hover {
+  background: rgba(124, 58, 237, 0.55);
+  border-color: rgba(244, 114, 182, 0.7);
+  transform: translateY(-1px);
+}
+
+/* Content rests cleanly below the TF Hub logo, slightly kissing the bottom gradient fade */
 .content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 1.75rem;
+  gap: 1.15rem;
   max-width: 820px;
-  margin: 0 auto;
+  margin: -2.25rem auto 0;
 }
 
 .tag {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--accent);
   background: var(--accent-light);
-  border: 1px solid rgba(244, 114, 182, 0.25);
-  padding: 0.4rem 1rem;
+  border: 1px solid rgba(244, 114, 182, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 0.35rem 0.95rem;
   border-radius: 99px;
 }
 
@@ -90,9 +142,9 @@
 }
 
 .heading {
-  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
   font-weight: 900;
-  line-height: 1.1;
+  line-height: 1.12;
   letter-spacing: -0.02em;
   color: var(--text-primary);
 }
@@ -105,30 +157,31 @@
 }
 
 .subheading {
-  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-size: clamp(0.96rem, 1.8vw, 1.12rem);
   color: var(--text-secondary);
-  line-height: 1.7;
+  line-height: 1.65;
   max-width: 600px;
 }
 
 .cta {
   display: flex;
-  gap: 1rem;
+  gap: 0.9rem;
   flex-wrap: wrap;
   justify-content: center;
+  margin-top: 0.25rem;
 }
 
 .trust {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.85rem;
   flex-wrap: wrap;
   justify-content: center;
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
 }
 
 .trustItem {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
   font-weight: 500;
 }
@@ -143,35 +196,84 @@
 
 /* Scroll indicator */
 .scrollIndicator {
-  position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 24px;
-  height: 40px;
+  margin-top: 1.5rem;
+  width: 22px;
+  height: 36px;
   border: 2px solid var(--border-color);
   border-radius: 99px;
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding-top: 6px;
+  padding-top: 5px;
 }
+
 .scrollDot {
   width: 4px;
-  height: 8px;
+  height: 7px;
   border-radius: 99px;
   background: var(--accent);
   animation: scrollDown 2s infinite;
 }
+
 @keyframes scrollDown {
   0%   { opacity: 0; transform: translateY(0); }
   50%  { opacity: 1; }
-  100% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 0; transform: translateY(11px); }
 }
 
-@media (max-width: 600px) {
-  .hero { padding: 8.5rem 0 3rem; min-height: auto; }
-  .cta { flex-direction: column; width: 100%; }
-  .trust { gap: 0.5rem; }
-  .trustSep { display: none; }
+@media (max-width: 768px) {
+  .hero {
+    padding: 0 0 3rem;
+  }
+
+  .videoStage {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    padding-top: 108px;
+    box-sizing: content-box;
+  }
+
+  .bgVideo {
+    top: 108px;
+    height: calc(100% - 108px);
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .videoTopScrim {
+    height: 120px;
+  }
+
+  .videoBottomScrim {
+    height: 30%;
+  }
+
+  .videoControls {
+    bottom: 0.75rem;
+    right: 0.75rem;
+  }
+
+  .controlBtn {
+    height: 30px;
+    padding: 0 0.7rem;
+    font-size: 0.72rem;
+  }
+
+  .content {
+    margin-top: 0.75rem;
+    gap: 1rem;
+  }
+
+  .trustSep {
+    display: none;
+  }
+
+  .cta {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .scrollIndicator {
+    display: none;
+  }
 }

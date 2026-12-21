@@ -101,7 +101,7 @@ export default function MainLayout() {
   return (
     <div className={styles.appContainer}>
       {/* Fixed Transparent Top Panel */}
-      <div className={`${styles.topPanel} ${scrolled ? styles.topPanelScrolled : ''}`}>
+      <div className={`${styles.topPanel} ${scrolled ? styles.topPanelScrolled : ''} ${isHomePage && !scrolled ? styles.topPanelOnHero : ''}`}>
         {/* Top Reassurance & Construction Banner */}
         <div className={styles.topAnnouncementBar}>
           <span>🚧 Plataforma TF Hub em constante evolução e melhorias. Dúvidas ou suporte imediato?</span>

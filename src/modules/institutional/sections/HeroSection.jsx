@@ -1,13 +1,13 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ShoppingBag, MessageSquare } from 'lucide-react';
+import { ShoppingBag, MessageSquare, Volume2, VolumeX, Pause, Play } from 'lucide-react';
 import { Button } from '../../../components/index';
 import styles from './HeroSection.module.css';
 
 export default function HeroSection({ settings }) {
   const heading = settings?.heroHeading || 'Tecnologia & Criatividade que trabalham por você';
   const highlight = settings?.heroHighlight || 'trabalham por você';
-  const subheading = settings?.heroSubheading || 'Sistemas, livros (incluindo romances), produtos digitais, projetos criativos e soluções sob medida — desenvolvidos para inspirar, automatizar e transformar todos os aspectos da vida e dos negócios com inovação, tecnologia de ponta e design extraordinário.';
+  const subheading = settings?.heroSubheading || 'Transformando ideias em projetos, projetos em realidade e possibilidades em conquistas. Se dá para imaginar, dá para criar.';
   const ctaPrimaryText = settings?.heroCtaPrimaryText || 'Ver Produtos';
   const ctaPrimaryLink = settings?.heroCtaPrimaryLink || '/produtos';
   const ctaSecondaryText = settings?.heroCtaSecondaryText || 'Solicitar Orçamento';
@@ -17,6 +17,36 @@ export default function HeroSection({ settings }) {
     '✓ Suporte especializado',
     '✓ Tecnologia & Design moderno'
   ];
+
+  const videoRef = useRef(null);
+  const [muted, setMuted] = useState(true);
+  const [paused, setPaused] = useState(false);
+
+  const videoSrc = `${import.meta.env.BASE_URL}tf-hub-intro.mp4`;
+
+  const toggleMute = () => {
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+    const nextMuted = !muted;
+    videoEl.muted = nextMuted;
+    setMuted(nextMuted);
+    if (!nextMuted && videoEl.paused) {
+      videoEl.play().catch(() => {});
+      setPaused(false);
+    }
+  };
+
+  const togglePlay = () => {
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+    if (videoEl.paused) {
+      videoEl.play().catch(() => {});
+      setPaused(false);
+    } else {
+      videoEl.pause();
+      setPaused(true);
+    }
+  };
 
   const renderHeading = () => {
     if (highlight && heading.includes(highlight)) {
@@ -45,13 +75,45 @@ export default function HeroSection({ settings }) {
 
   return (
     <section className={styles.hero} aria-label="Hero">
-      {/* Animated background grid */}
-      <div className={styles.grid} aria-hidden="true" />
+      {/* Cinematic TF Hub logo video stage */}
+      <div className={styles.videoStage}>
+        <video
+          ref={videoRef}
+          className={styles.bgVideo}
+          src={videoSrc}
+          autoPlay
+          loop
+          muted={muted}
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        />
+        <div className={styles.videoTopScrim} aria-hidden="true" />
+        <div className={styles.videoBottomScrim} aria-hidden="true" />
 
-      {/* Glow orbs */}
-      <div className={`${styles.orb} ${styles.orb1}`} aria-hidden="true" />
-      <div className={`${styles.orb} ${styles.orb2}`} aria-hidden="true" />
+        {/* Subtle playback controls */}
+        <div className={styles.videoControls}>
+          <button
+            type="button"
+            className={styles.controlBtn}
+            onClick={toggleMute}
+            aria-label={muted ? 'Ativar som do vídeo' : 'Silenciar vídeo'}
+          >
+            {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+            <span>{muted ? 'Som' : 'Ligado'}</span>
+          </button>
+          <button
+            type="button"
+            className={styles.controlBtn}
+            onClick={togglePlay}
+            aria-label={paused ? 'Reproduzir vídeo' : 'Pausar vídeo'}
+          >
+            {paused ? <Play size={15} /> : <Pause size={15} />}
+          </button>
+        </div>
+      </div>
 
+      {/* Hero text & CTAs positioned cleanly below the logo center */}
       <div className={`container ${styles.content}`}>
         <div className={styles.tag}>
           <span className={styles.tagDot} />

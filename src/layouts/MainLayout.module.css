@@ -29,6 +29,31 @@
   border-bottom: 1px solid rgba(26, 22, 37, 0.08);
 }
 
+/* Keep navbar links crisp over the dark Hero video even in light theme */
+:global([data-theme="light"]) .topPanelOnHero .topAnnouncementBar {
+  color: rgba(241, 239, 248, 0.9);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+:global([data-theme="light"]) .topPanelOnHero .navLink,
+:global([data-theme="light"]) .topPanelOnHero .iconBtn,
+:global([data-theme="light"]) .topPanelOnHero .cartBtn,
+:global([data-theme="light"]) .topPanelOnHero .mobileToggle {
+  color: rgba(241, 239, 248, 0.92);
+}
+
+:global([data-theme="light"]) .topPanelOnHero .navLink:hover,
+:global([data-theme="light"]) .topPanelOnHero .activeLink {
+  color: #ffffff;
+}
+
+:global([data-theme="light"]) .topPanelOnHero .logoText {
+  background: linear-gradient(135deg, #e2e8f0 0%, #ffffff 50%, #f472b6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
 .topAnnouncementBar {
   background: transparent;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
