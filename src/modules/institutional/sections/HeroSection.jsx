@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ShoppingBag, MessageSquare, Volume2, VolumeX, Pause, Play } from 'lucide-react';
+import { ShoppingBag, MessageSquare, Volume2, VolumeX, Pause, Play, RotateCcw } from 'lucide-react';
 import { Button } from '../../../components/index';
 import styles from './HeroSection.module.css';
 
@@ -21,8 +21,9 @@ export default function HeroSection({ settings }) {
   const videoRef = useRef(null);
   const [muted, setMuted] = useState(true);
   const [paused, setPaused] = useState(false);
+  const [ended, setEnded] = useState(false);
 
-  const videoSrc = `${import.meta.env.BASE_URL}tf-hub-intro.mp4`;
+  const videoSrc = `${import.meta.env.BASE_URL}tf-hub-intro.mp4?v=2`;
 
   const toggleMute = () => {
     const videoEl = videoRef.current;
@@ -30,7 +31,11 @@ export default function HeroSection({ settings }) {
     const nextMuted = !muted;
     videoEl.muted = nextMuted;
     setMuted(nextMuted);
-    if (!nextMuted && videoEl.paused) {
+    if (!nextMuted && (videoEl.paused || ended)) {
+      if (ended) {
+        videoEl.currentTime = 0;
+        setEnded(false);
+      }
       videoEl.play().catch(() => {});
       setPaused(false);
     }
@@ -39,13 +44,23 @@ export default function HeroSection({ settings }) {
   const togglePlay = () => {
     const videoEl = videoRef.current;
     if (!videoEl) return;
-    if (videoEl.paused) {
+    if (ended) {
+      videoEl.currentTime = 0;
+      videoEl.play().catch(() => {});
+      setEnded(false);
+      setPaused(false);
+    } else if (videoEl.paused) {
       videoEl.play().catch(() => {});
       setPaused(false);
     } else {
       videoEl.pause();
       setPaused(true);
     }
+  };
+
+  const handleVideoEnded = () => {
+    setEnded(true);
+    setPaused(true);
   };
 
   const renderHeading = () => {
@@ -82,10 +97,10 @@ export default function HeroSection({ settings }) {
           className={styles.bgVideo}
           src={videoSrc}
           autoPlay
-          loop
           muted={muted}
           playsInline
           preload="auto"
+          onEnded={handleVideoEnded}
           aria-hidden="true"
         />
         <div className={styles.videoTopScrim} aria-hidden="true" />
@@ -106,9 +121,9 @@ export default function HeroSection({ settings }) {
             type="button"
             className={styles.controlBtn}
             onClick={togglePlay}
-            aria-label={paused ? 'Reproduzir vídeo' : 'Pausar vídeo'}
+            aria-label={ended ? 'Reproduzir novamente' : (paused ? 'Reproduzir vídeo' : 'Pausar vídeo')}
           >
-            {paused ? <Play size={15} /> : <Pause size={15} />}
+            {ended ? <RotateCcw size={15} /> : (paused ? <Play size={15} /> : <Pause size={15} />)}
           </button>
         </div>
       </div>
