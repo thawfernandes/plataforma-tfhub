@@ -3,19 +3,27 @@ import { ExternalLink, Calendar, CheckCircle2, Folder, User, MapPin, MessageCirc
 import Modal from '../Modal/Modal';
 import { thumbnailService } from '../../services/thumbnailService';
 import { buildProjectWhatsAppUrl, getYouTubeEmbedUrl } from '../../utils/whatsappHelper';
+import { useResolvedMedia, useResolvedMediaList } from '../../hooks/useResolvedMedia';
 
 export default function PortfolioProjectModal({ project, onClose }) {
-  const [selectedImage, setSelectedImage] = useState(null);
+  const [selectedImageIdx, setSelectedImageIdx] = useState(null);
 
   useEffect(() => {
-    setSelectedImage(null);
+    setSelectedImageIdx(null);
   }, [project?.id]);
+
+  const rawGallery = Array.isArray(project?.images) ? project.images.filter(Boolean) : [];
+  const resolvedGallery = useResolvedMediaList(rawGallery);
+  const rawCover = project ? thumbnailService.getProjectImage(project) : null;
+  const resolvedCover = useResolvedMedia(rawCover);
+  const resolvedVideo = useResolvedMedia(project?.videoUrl || '');
 
   if (!project) return null;
 
-  const primaryImage = selectedImage || thumbnailService.getProjectImage(project);
+  const selectedImage = selectedImageIdx !== null ? resolvedGallery[selectedImageIdx] : null;
+  const primaryImage = selectedImage || resolvedCover;
   const ytEmbed = getYouTubeEmbedUrl(project.videoUrl);
-  const showDirectVideo = !!project.videoUrl && !ytEmbed && !selectedImage;
+  const showDirectVideo = !!resolvedVideo && !ytEmbed && !selectedImage;
   const showYtVideo = !!ytEmbed && !selectedImage;
   const materialsList = (project.materials && project.materials.length > 0)
     ? project.materials
@@ -24,7 +32,7 @@ export default function PortfolioProjectModal({ project, onClose }) {
     ? project.technologies
     : [];
   const showClient = project.showClient !== false && !!project.client?.trim();
-  const gallery = Array.isArray(project.images) ? project.images.filter(Boolean) : [];
+  const gallery = resolvedGallery;
   const whatsappUrl = buildProjectWhatsAppUrl(project.name);
 
   return (
@@ -56,8 +64,8 @@ export default function PortfolioProjectModal({ project, onClose }) {
             />
           ) : showDirectVideo ? (
             <video
-              src={project.videoUrl}
-              poster={thumbnailService.getProjectImage(project) || undefined}
+              src={resolvedVideo}
+              poster={resolvedCover || undefined}
               controls
               playsInline
               style={{ width: '100%', height: '100%', objectFit: 'contain', background: '#050408' }}
@@ -104,12 +112,12 @@ export default function PortfolioProjectModal({ project, onClose }) {
               {project.videoUrl && (
                 <button
                   type="button"
-                  onClick={() => setSelectedImage(null)}
+                  onClick={() => setSelectedImageIdx(null)}
                   style={{
                     padding: '6px 12px',
                     borderRadius: 'var(--radius-sm)',
-                    border: `1.5px solid ${!selectedImage ? 'var(--accent)' : 'var(--border-color)'}`,
-                    background: !selectedImage ? 'var(--accent-light)' : 'var(--bg-tertiary)',
+                    border: `1.5px solid ${selectedImageIdx === null ? 'var(--accent)' : 'var(--border-color)'}`,
+                    background: selectedImageIdx === null ? 'var(--accent-light)' : 'var(--bg-tertiary)',
                     color: 'var(--text-primary)',
                     fontSize: '0.78rem',
                     fontWeight: 700,
@@ -123,14 +131,14 @@ export default function PortfolioProjectModal({ project, onClose }) {
                 <button
                   key={idx}
                   type="button"
-                  onClick={() => setSelectedImage(imgUrl)}
+                  onClick={() => setSelectedImageIdx(idx)}
                   style={{
                     padding: 0,
                     borderRadius: 'var(--radius-sm)',
                     overflow: 'hidden',
                     width: '96px',
                     height: '64px',
-                    border: `2px solid ${primaryImage === imgUrl && !showDirectVideo && !showYtVideo ? 'var(--accent)' : 'var(--border-color)'}`,
+                    border: `2px solid ${selectedImageIdx === idx ? 'var(--accent)' : 'var(--border-color)'}`,
                     cursor: 'pointer',
                     background: 'var(--bg-tertiary)'
                   }}

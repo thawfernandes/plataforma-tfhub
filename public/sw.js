@@ -1,5 +1,5 @@
 // TF Hub Service Worker for PWA
-const CACHE_NAME = 'tfhub-pwa-v12';
+const CACHE_NAME = 'tfhub-pwa-v13';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

@@ -241,6 +241,22 @@ export default function MainLayout() {
         <Outlet />
       </main>
 
+      {/* Floating Quick-Edit Bar (visible only when logged in as Admin) */}
+      {isAdmin && user && (
+        <div className={styles.adminFloatingBar} role="region" aria-label="Atalhos de edição">
+          <Link to="/admin/portfolio" className={styles.adminFloatingBtn}>
+            <ShieldCheck size={15} />
+            <span>Editar Portfólio</span>
+          </Link>
+          <Link to="/admin/conteudo" className={styles.adminFloatingSubBtn}>
+            + Conteúdo
+          </Link>
+          <Link to="/admin" className={styles.adminFloatingSubBtn}>
+            Painel
+          </Link>
+        </div>
+      )}
+
       {/* Dynamic Footer */}
       {footer && (
         <footer className={styles.footer}>

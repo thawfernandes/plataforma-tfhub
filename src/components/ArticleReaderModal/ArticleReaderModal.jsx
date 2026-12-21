@@ -1,9 +1,11 @@
 import React from 'react';
 import { Clock, Calendar, Sparkles, ShieldAlert, CheckCircle2, Lightbulb } from 'lucide-react';
 import Modal from '../Modal/Modal';
+import { useResolvedMedia } from '../../hooks/useResolvedMedia';
 import styles from './ArticleReaderModal.module.css';
 
 export default function ArticleReaderModal({ article, onClose }) {
+  const resolvedCover = useResolvedMedia(article?.images?.[0]);
   if (!article) return null;
 
   const meta = article.metadata || {};
@@ -15,9 +17,9 @@ export default function ArticleReaderModal({ article, onClose }) {
   return (
     <Modal open={!!article} onClose={onClose} title={article.title} size="lg">
       <article className={styles.article}>
-        {article.images?.[0] && (
+        {resolvedCover && (
           <div className={styles.coverWrapper}>
-            <img src={article.images[0]} alt={article.title} className={styles.coverImage} />
+            <img src={resolvedCover} alt={article.title} className={styles.coverImage} />
           </div>
         )}
 

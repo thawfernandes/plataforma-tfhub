@@ -3,6 +3,7 @@ import { ArrowRight, Check, ExternalLink, MapPin, MessageCircle, Play } from 'lu
 import Button from '../Button/Button';
 import { thumbnailService } from '../../services/thumbnailService';
 import { buildProjectWhatsAppUrl } from '../../utils/whatsappHelper';
+import { useResolvedMedia } from '../../hooks/useResolvedMedia';
 import styles from './Cards.module.css';
 
 // ─── ServiceCard ─────────────────────────────────────────────────────────────
@@ -99,6 +100,7 @@ export function PortfolioCard({ project, onLearnMore }) {
   const defaultImage = thumbnailService.getProjectImage(project);
   const [imgSrc, setImgSrc] = useState(defaultImage);
   const [imgError, setImgError] = useState(false);
+  const resolvedImg = useResolvedMedia(imgSrc);
 
   const handleImageError = () => {
     if (project?.link && imgSrc !== thumbnailService.getFallbackScreenshot(project.link)) {
@@ -108,7 +110,7 @@ export function PortfolioCard({ project, onLearnMore }) {
     }
   };
 
-  const hasImage = !!imgSrc && !imgError;
+  const hasImage = !!resolvedImg && !imgError;
   const hasVideo = !!project.videoUrl;
   const tagsToShow = (project.materials && project.materials.length > 0)
     ? project.materials
@@ -124,7 +126,7 @@ export function PortfolioCard({ project, onLearnMore }) {
       >
         {hasImage ? (
           <img
-            src={imgSrc}
+            src={resolvedImg}
             alt={project.name}
             className={styles.portfolioImage}
             loading="lazy"
@@ -234,6 +236,7 @@ export function ContentCard({ item, onPlayVideo, onReadArticle }) {
   const isVideo = item.type === 'video';
   // Videos synced from YouTube have IDs that start with 'yt_'
   const isYouTube = isVideo && item.id?.startsWith('yt_');
+  const resolvedCover = useResolvedMedia(item.images?.[0]);
 
   // Extract the YouTube video URL for direct linking
   const getYouTubeLink = () => {
@@ -267,7 +270,7 @@ export function ContentCard({ item, onPlayVideo, onReadArticle }) {
         onClick={isVideo ? handleClick : undefined}
         style={{ cursor: isVideo || onReadArticle ? 'pointer' : 'default' }}
       >
-        <img src={item.images?.[0]} alt={item.title} className={styles.contentImage} loading="lazy" />
+        {resolvedCover && <img src={resolvedCover} alt={item.title} className={styles.contentImage} loading="lazy" />}
         {isVideo && (
           <div className={styles.playOverlay}>
             <span className={styles.playBtn}>▶</span>

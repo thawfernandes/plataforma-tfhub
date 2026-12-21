@@ -3,6 +3,91 @@ import { mockDb } from '../../../services/mockDb';
 import { youtubeService } from '../../../services/youtubeService';
 import { Play, BookOpen } from 'lucide-react';
 import ArticleReaderModal from '../../../components/ArticleReaderModal/ArticleReaderModal';
+import { useResolvedMedia } from '../../../hooks/useResolvedMedia';
+import { getYouTubeEmbedUrl } from '../../../utils/whatsappHelper';
+
+function ContentGridCard({ item, onSelectVideo, onSelectArticle }) {
+  const cover = useResolvedMedia(item.images?.[0]);
+  return (
+    <div
+      className="card"
+      style={{ display: 'flex', flexDirection: 'column', height: '100%', cursor: 'pointer' }}
+      onClick={() => item.type === 'video' ? onSelectVideo(item) : onSelectArticle(item)}
+    >
+      {cover && (
+        <img
+          src={cover}
+          alt={item.title}
+          style={{ width: '100%', height: '180px', objectFit: 'cover', borderRadius: 'var(--radius-sm)' }}
+        />
+      )}
+      <div style={{ padding: 'var(--spacing-sm) 0', display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
+        <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--accent)', textTransform: 'uppercase' }}>
+          {item.type === 'video' ? 'Vídeo' : (item.metadata?.category || 'Artigo')}
+        </span>
+        <h3 style={{ margin: 'var(--spacing-xs) 0' }}>{item.title}</h3>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', flexGrow: 1 }}>{item.body}</p>
+
+        <div style={{ marginTop: 'var(--spacing-md)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          {item.type === 'video' ? (
+            <button
+              className="btn btn-primary btn-sm"
+              onClick={(e) => {
+                e.stopPropagation();
+                onSelectVideo(item);
+              }}
+            >
+              <Play size={16} />
+              <span>Assistir Vídeo</span>
+            </button>
+          ) : (
+            <>
+              <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+                Tempo de leitura: {item.metadata?.readingTime || '4 min'}
+              </span>
+              <button
+                className="btn btn-primary btn-sm"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSelectArticle(item);
+                }}
+              >
+                <BookOpen size={15} />
+                <span>Ler Artigo</span>
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function VideoModalPlayer({ video }) {
+  const rawUrl = video?.metadata?.videoUrl || '';
+  const ytEmbed = getYouTubeEmbedUrl(rawUrl);
+  const resolved = useResolvedMedia(rawUrl);
+
+  if (ytEmbed || rawUrl.includes('embed/')) {
+    return (
+      <iframe
+        src={ytEmbed || rawUrl}
+        title={video.title}
+        style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0 }}
+        allowFullScreen
+      />
+    );
+  }
+
+  return resolved ? (
+    <video
+      src={resolved}
+      controls
+      playsInline
+      style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'contain', background: '#050408' }}
+    />
+  ) : null;
+}
 
 export default function ContentHubView() {
   const [contents, setContents] = useState([]);
@@ -12,7 +97,6 @@ export default function ContentHubView() {
   const loadContent = async () => {
     const articles = mockDb.get('content') || [];
     const ytVideos = await youtubeService.getLatestVideos();
-    // Merge manual content items with YouTube channel synced items
     setContents([...articles, ...ytVideos]);
   };
 
@@ -53,13 +137,8 @@ export default function ContentHubView() {
               <h3>{selectedVideo.title}</h3>
               <button onClick={() => setSelectedVideo(null)} style={{ fontWeight: 'bold' }}>Fechar</button>
             </div>
-            <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden' }}>
-              <iframe 
-                src={selectedVideo.metadata.videoUrl} 
-                title={selectedVideo.title}
-                style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0 }}
-                allowFullScreen
-              ></iframe>
+            <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden', background: '#050408', borderRadius: '8px' }}>
+              <VideoModalPlayer video={selectedVideo} />
             </div>
           </div>
         </div>
@@ -72,56 +151,12 @@ export default function ContentHubView() {
         gap: 'var(--spacing-lg)'
       }}>
         {contents.map(item => (
-          <div
+          <ContentGridCard
             key={item.id}
-            className="card"
-            style={{ display: 'flex', flexDirection: 'column', height: '100%', cursor: 'pointer' }}
-            onClick={() => item.type === 'video' ? setSelectedVideo(item) : setSelectedArticle(item)}
-          >
-            <img 
-              src={item.images[0]} 
-              alt={item.title} 
-              style={{ width: '100%', height: '180px', objectFit: 'cover', borderRadius: 'var(--radius-sm)' }} 
-            />
-            <div style={{ padding: 'var(--spacing-sm) 0', display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
-              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--accent)', textTransform: 'uppercase' }}>
-                {item.type === 'video' ? 'Vídeo' : (item.metadata?.category || 'Artigo')}
-              </span>
-              <h3 style={{ margin: 'var(--spacing-xs) 0' }}>{item.title}</h3>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', flexGrow: 1 }}>{item.body}</p>
-              
-              <div style={{ marginTop: 'var(--spacing-md)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                {item.type === 'video' ? (
-                  <button
-                    className="btn btn-primary btn-sm"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSelectedVideo(item);
-                    }}
-                  >
-                    <Play size={16} />
-                    <span>Assistir Vídeo</span>
-                  </button>
-                ) : (
-                  <>
-                    <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-                      Tempo de leitura: {item.metadata?.readingTime || '4 min'}
-                    </span>
-                    <button
-                      className="btn btn-primary btn-sm"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setSelectedArticle(item);
-                      }}
-                    >
-                      <BookOpen size={15} />
-                      <span>Ler Artigo</span>
-                    </button>
-                  </>
-                )}
-              </div>
-            </div>
-          </div>
+            item={item}
+            onSelectVideo={setSelectedVideo}
+            onSelectArticle={setSelectedArticle}
+          />
         ))}
       </div>
     </div>

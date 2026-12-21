@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { mockDb } from '../../../services/mockDb';
 import { youtubeService } from '../../../services/youtubeService';
 import { emailService } from '../../../services/emailService';
@@ -7,10 +7,34 @@ import { thumbnailService } from '../../../services/thumbnailService';
 import {
   ShoppingBag, Briefcase, Award,
   HelpCircle, MessageSquare, Trash2, Edit2, Save, Check, X,
-  Search, Eye, Send, FileText, Settings, Download
+  Search, Eye, Send, FileText, Settings, Download, ExternalLink, Info
 } from 'lucide-react';
 import { ConfirmDialog, useToast, PwaInstallPrompt } from '../../../components/index';
+import MediaField from '../../../components/MediaField/MediaField';
+import { useResolvedMedia } from '../../../hooks/useResolvedMedia';
 import styles from './AdminDashboardView.module.css';
+
+function ResolvedThumb({ src, alt, style }) {
+  const resolved = useResolvedMedia(src);
+  if (!resolved) {
+    return (
+      <div style={{
+        width: style?.width || '48px',
+        height: style?.height || '32px',
+        background: 'var(--bg-tertiary)',
+        borderRadius: '4px',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        fontSize: '0.68rem',
+        color: 'var(--text-muted)'
+      }}>
+        TF
+      </div>
+    );
+  }
+  return <img src={resolved} alt={alt} style={style} />;
+}
 
 export default function AdminDashboardView() {
   const [activeTab, setActiveTab] = useState('stats');
@@ -62,7 +86,7 @@ export default function AdminDashboardView() {
     description: '',
     materials: '',
     technologies: '',
-    imageUrl: '',
+    images: [],
     videoUrl: '',
     link: '',
     featured: true,
@@ -210,7 +234,7 @@ export default function AdminDashboardView() {
       description: '',
       materials: '',
       technologies: '',
-      imageUrl: '',
+      images: [],
       videoUrl: '',
       link: '',
       featured: true,
@@ -258,6 +282,7 @@ export default function AdminDashboardView() {
       setFaqForm({ question: item.question, answer: item.answer });
     } else if (type === 'content') {
       setContentForm({ title: item.title, type: item.type, body: item.body, imageUrl: item.images?.[0] || '', videoUrl: item.metadata?.videoUrl || '', readingTime: item.metadata?.readingTime || '5 min' });
+      setActiveTab('content');
     } else if (type === 'portfolio') {
       setPortfolioForm({
         name: item.name,
@@ -268,7 +293,7 @@ export default function AdminDashboardView() {
         description: item.description,
         materials: (item.materials || []).join(', '),
         technologies: (item.technologies || []).join(', '),
-        imageUrl: (item.images || []).join(', '),
+        images: Array.isArray(item.images) ? item.images.filter(Boolean) : [],
         videoUrl: item.videoUrl || '',
         link: item.link || '',
         featured: item.featured !== false,
@@ -439,6 +464,35 @@ export default function AdminDashboardView() {
       {/* PWA Mobile Installation Card */}
       <PwaInstallPrompt />
 
+      {/* Quick-edit live site bar & upload info */}
+      <div style={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: '0.75rem',
+        padding: '0.85rem 1.1rem',
+        marginBottom: '1rem',
+        borderRadius: '12px',
+        background: 'rgba(124, 58, 237, 0.1)',
+        border: '1px solid rgba(244, 114, 182, 0.28)'
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
+          <Info size={16} style={{ color: 'var(--accent)', flexShrink: 0 }} />
+          <span>
+            Agora você pode enviar <strong>PNG / JPG</strong>, vídeos <strong>MP4</strong> direto do celular/PC ou colar links de sites. Arquivos enviados ficam salvos neste navegador; links online aparecem em qualquer dispositivo.
+          </span>
+        </div>
+        <Link
+          to="/"
+          className="btn btn-primary btn-sm"
+          style={{ gap: '6px', whiteSpace: 'nowrap', textDecoration: 'none' }}
+        >
+          <ExternalLink size={14} />
+          <span>Abrir site ao vivo</span>
+        </Link>
+      </div>
+
       {/* Tabs */}
       <div className={styles.tabs}>
         {['stats','products','orders','content','portfolio','team','recognitions','quotes','faq','testimonials','settings'].map(tab => (
@@ -551,7 +605,12 @@ export default function AdminDashboardView() {
                 <div><label>Preço Base (R$)</label><input type="number" step="0.01" value={productForm.price} onChange={e => setProductForm({ ...productForm, price: e.target.value })} style={inputStyle} required /></div>
                 <div><label>Preço Promo (R$)</label><input type="number" step="0.01" value={productForm.promoPrice} onChange={e => setProductForm({ ...productForm, promoPrice: e.target.value })} style={inputStyle} /></div>
               </div>
-              <div><label>URL Imagem</label><input type="text" value={productForm.imageUrl} onChange={e => setProductForm({ ...productForm, imageUrl: e.target.value })} style={inputStyle} /></div>
+              <MediaField
+                label="Imagem do Produto (PNG / JPG ou link)"
+                mode="image"
+                value={productForm.imageUrl}
+                onChange={(val) => setProductForm({ ...productForm, imageUrl: val })}
+              />
               <div><label>Descrição Curta</label><input type="text" value={productForm.description} onChange={e => setProductForm({ ...productForm, description: e.target.value })} style={inputStyle} required /></div>
               
               <div><label>Descrição Completa</label><textarea rows="3" value={productForm.fullDescription} onChange={e => setProductForm({ ...productForm, fullDescription: e.target.value })} style={{ ...inputStyle, resize: 'vertical' }} /></div>
@@ -948,6 +1007,148 @@ export default function AdminDashboardView() {
         </div>
       )}
 
+      {/* Content / Publicações CRUD (Artigos e Vídeos com upload PNG e MP4) */}
+      {activeTab === 'content' && (
+        <div className={styles.splitView}>
+          <div className="card">
+            <h3>Publicações e Conteúdos ({contents.length})</h3>
+            <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>
+              Adicione artigos ou vídeos com capa PNG/JPG, vídeo MP4 ou link do YouTube.
+            </p>
+            <div className={styles.tableContainer}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Capa</th>
+                    <th>Título</th>
+                    <th>Tipo</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {contents.map(item => (
+                    <tr key={item.id}>
+                      <td style={{ width: '60px' }}>
+                        <ResolvedThumb
+                          src={item.images?.[0]}
+                          alt={item.title}
+                          style={{ width: '48px', height: '32px', objectFit: 'cover', borderRadius: '4px', border: '1px solid var(--border-color)' }}
+                        />
+                      </td>
+                      <td>
+                        <strong>{item.title}</strong>
+                        <span style={{ display: 'block', fontSize: '0.73rem', color: 'var(--text-muted)' }}>
+                          {item.type === 'video' ? 'Vídeo' : (item.metadata?.readingTime || '4 min') + ' de leitura'}
+                        </span>
+                      </td>
+                      <td style={{ textTransform: 'capitalize' }}>
+                        {item.type === 'video' ? 'Vídeo' : 'Artigo'}
+                      </td>
+                      <td style={{ whiteSpace: 'nowrap' }}>
+                        <button onClick={() => handleEdit(item, 'content')} className={styles.editBtn} title="Editar"><Edit2 size={16} /></button>
+                        <button onClick={() => handleDelete('content', item.id)} className={styles.deleteBtn} title="Excluir"><Trash2 size={16} /></button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="card">
+            <h3>{isEditing ? 'Editar Publicação' : 'Nova Publicação'}</h3>
+            <form onSubmit={(e) => {
+              e.preventDefault();
+              handleSave('content', {
+                title: contentForm.title,
+                type: contentForm.type,
+                body: contentForm.body,
+                images: contentForm.imageUrl ? [contentForm.imageUrl] : [],
+                metadata: {
+                  readingTime: contentForm.readingTime || '4 min',
+                  videoUrl: contentForm.videoUrl || ''
+                }
+              });
+            }} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-sm)', marginTop: 'var(--spacing-md)' }}>
+              <div>
+                <label>Título da Publicação</label>
+                <input
+                  type="text"
+                  value={contentForm.title}
+                  onChange={e => setContentForm({ ...contentForm, title: e.target.value })}
+                  style={inputStyle}
+                  required
+                  placeholder="Ex: Dica rápida de identidade visual"
+                />
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                <div>
+                  <label>Tipo</label>
+                  <select
+                    value={contentForm.type}
+                    onChange={e => setContentForm({ ...contentForm, type: e.target.value })}
+                    style={inputStyle}
+                  >
+                    <option value="article">Artigo</option>
+                    <option value="video">Vídeo</option>
+                  </select>
+                </div>
+                <div>
+                  <label>Tempo de leitura</label>
+                  <input
+                    type="text"
+                    value={contentForm.readingTime}
+                    onChange={e => setContentForm({ ...contentForm, readingTime: e.target.value })}
+                    style={inputStyle}
+                    placeholder="Ex: 4 min"
+                  />
+                </div>
+              </div>
+
+              <MediaField
+                label="Imagem de Capa (PNG / JPG ou link)"
+                mode="image"
+                value={contentForm.imageUrl}
+                onChange={(val) => setContentForm({ ...contentForm, imageUrl: val })}
+              />
+
+              {contentForm.type === 'video' && (
+                <MediaField
+                  label="Vídeo (MP4 / WEBM ou link do YouTube)"
+                  mode="video"
+                  value={contentForm.videoUrl}
+                  onChange={(val) => setContentForm({ ...contentForm, videoUrl: val })}
+                />
+              )}
+
+              <div>
+                <label>{contentForm.type === 'video' ? 'Descrição do Vídeo' : 'Texto / Resumo do Artigo'}</label>
+                <textarea
+                  rows="5"
+                  value={contentForm.body}
+                  onChange={e => setContentForm({ ...contentForm, body: e.target.value })}
+                  style={{ ...inputStyle, resize: 'vertical' }}
+                  required
+                  placeholder="Escreva o conteúdo de forma simples e direta..."
+                />
+              </div>
+
+              <div style={{ display: 'flex', gap: 8, marginTop: '0.5rem' }}>
+                <button type="submit" className="btn btn-primary" style={{ flex: 1 }}>
+                  <Save size={16} /> Salvar Publicação
+                </button>
+                {isEditing && (
+                  <button type="button" className="btn btn-secondary" onClick={resetForm}>
+                    Cancelar
+                  </button>
+                )}
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
       {/* Portfolio CRUD with Categories, Video, Gallery, Publish & Visibility */}
       {activeTab === 'portfolio' && (
         <div className={styles.splitView}>
@@ -975,17 +1176,11 @@ export default function AdminDashboardView() {
                       <tr key={proj.id} style={{ opacity: isPublished ? 1 : 0.6 }}>
                         <td style={{ fontWeight: 700, width: '48px' }}>#{proj.order || 1}</td>
                         <td style={{ width: '60px' }}>
-                          {previewImg ? (
-                            <img
-                              src={previewImg}
-                              alt={proj.name}
-                              style={{ width: '48px', height: '32px', objectFit: 'cover', borderRadius: '4px', border: '1px solid var(--border-color)' }}
-                            />
-                          ) : (
-                            <div style={{ width: '48px', height: '32px', background: 'var(--bg-tertiary)', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
-                              TF
-                            </div>
-                          )}
+                          <ResolvedThumb
+                            src={previewImg}
+                            alt={proj.name}
+                            style={{ width: '48px', height: '32px', objectFit: 'cover', borderRadius: '4px', border: '1px solid var(--border-color)' }}
+                          />
                         </td>
                         <td>
                           <strong>{proj.name}</strong>
@@ -1056,8 +1251,8 @@ export default function AdminDashboardView() {
             <h3>{isEditing ? 'Editar Projeto' : 'Novo Projeto no Portfólio'}</h3>
             <form onSubmit={(e) => {
               e.preventDefault();
-              const autoImages = portfolioForm.imageUrl.trim()
-                ? portfolioForm.imageUrl.split(',').map(s => s.trim()).filter(Boolean)
+              const autoImages = Array.isArray(portfolioForm.images) && portfolioForm.images.length > 0
+                ? portfolioForm.images.filter(Boolean)
                 : portfolioForm.link.trim()
                   ? [thumbnailService.getWebsiteScreenshot(portfolioForm.link.trim())]
                   : [];
@@ -1159,15 +1354,20 @@ export default function AdminDashboardView() {
                 </div>
               )}
 
-              <div>
-                <label>Imagens / Galeria (URLs separadas por vírgula — opcional)</label>
-                <input type="text" value={portfolioForm.imageUrl} onChange={e => setPortfolioForm({ ...portfolioForm, imageUrl: e.target.value })} style={inputStyle} placeholder="https://capa.jpg, https://galeria-2.jpg" />
-              </div>
+              <MediaField
+                label="Imagens / Galeria (envie PNG, JPG ou cole links — opcional)"
+                hint="A primeira imagem será a capa. Se deixar vazio e preencher o Link do Site acima, usamos a foto automática."
+                mode="gallery"
+                value={portfolioForm.images}
+                onChange={(imgs) => setPortfolioForm({ ...portfolioForm, images: imgs })}
+              />
 
-              <div>
-                <label>Vídeo de Apresentação (URL MP4 ou YouTube — opcional)</label>
-                <input type="url" value={portfolioForm.videoUrl} onChange={e => setPortfolioForm({ ...portfolioForm, videoUrl: e.target.value })} style={inputStyle} placeholder="https://youtube.com/watch?v=... ou .mp4" />
-              </div>
+              <MediaField
+                label="Vídeo de Apresentação (envie MP4 ou cole YouTube — opcional)"
+                mode="video"
+                value={portfolioForm.videoUrl}
+                onChange={(url) => setPortfolioForm({ ...portfolioForm, videoUrl: url })}
+              />
 
               <div>
                 <label>Breve Descrição do Projeto</label>
