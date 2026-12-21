@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
-import { ShoppingCart, User, Sun, Moon, LogOut, Menu, X } from 'lucide-react';
+import { Sun, Moon, LogOut, Menu, X, MessageCircle, ShieldCheck } from 'lucide-react';
 import { mockDb } from '../services/mockDb';
 import { AuthContext } from '../context/AuthContext';
-import { CartContext } from '../context/CartContext';
+import { buildGeneralWhatsAppUrl } from '../utils/whatsappHelper';
 import PhoenixLogo from '../components/PhoenixLogo/PhoenixLogo';
 import styles from './MainLayout.module.css';
 
@@ -13,11 +13,14 @@ export default function MainLayout() {
   const [footer, setFooter] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { user, logout } = useContext(AuthContext);
-  const { cartItems } = useContext(CartContext);
+  const { user, isAdmin, logout } = useContext(AuthContext);
   const navigate = useNavigate();
   const location = useLocation();
   const isHomePage = location.pathname === '/';
+
+  const whatsappUrl = buildGeneralWhatsAppUrl(
+    'Olá! Estou no site da TF Hub e gostaria de tirar uma dúvida.'
+  );
 
   useEffect(() => {
     const handleScroll = () => {
@@ -29,7 +32,6 @@ export default function MainLayout() {
   }, []);
 
   useEffect(() => {
-    // Dynamic loading from local mock DB
     setMenus(mockDb.get('menus') || []);
     setFooter(mockDb.get('footer'));
     document.documentElement.setAttribute('data-theme', theme);
@@ -53,14 +55,18 @@ export default function MainLayout() {
   const handleMenuClick = (e, path) => {
     const sectionMap = {
       '/': 'top',
-      '/produtos': 'produtos',
-      '/servicos': 'servicos',
+      '/#portfolio': 'portfolio',
       '/portfolio': 'portfolio',
-      '/conteudo': 'conteudo',
-      '/sobre-nos': 'sobre-nos',
+      '/#produtos': 'produtos',
+      '/produtos': 'produtos',
+      '/#servicos': 'servicos',
+      '/servicos': 'servicos',
       '/#sobre-nos': 'sobre-nos',
-      '/contato': 'contato',
-      '/#contato': 'contato'
+      '/sobre-nos': 'sobre-nos',
+      '/#conteudo': 'conteudo',
+      '/conteudo': 'conteudo',
+      '/#contato': 'contato',
+      '/contato': 'contato'
     };
 
     const sectionId = sectionMap[path];
@@ -86,6 +92,8 @@ export default function MainLayout() {
           navigate(`/#${sectionId}`);
         }
       }
+    } else {
+      setMobileMenuOpen(false);
     }
   };
 
@@ -98,6 +106,14 @@ export default function MainLayout() {
     navigate('/');
   };
 
+  const isNavItemActive = (path) => {
+    if (path === '/') return location.pathname === '/' && !location.hash;
+    if (path.startsWith('/#')) {
+      return location.pathname === '/' && location.hash === path.slice(1);
+    }
+    return location.pathname === path;
+  };
+
   return (
     <div className={styles.appContainer}>
       {/* Fixed Transparent Top Panel */}
@@ -105,10 +121,10 @@ export default function MainLayout() {
         {/* Top Reassurance & Construction Banner */}
         <div className={styles.topAnnouncementBar}>
           <span>🚧 Plataforma TF Hub em constante evolução e melhorias. Dúvidas ou suporte imediato?</span>
-          <a 
-            href="https://wa.me/5562999035313?text=Ol%C3%A1!%20Estou%20no%20site%20da%20TF%20Hub%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida." 
-            target="_blank" 
-            rel="noopener noreferrer" 
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className={styles.topAnnouncementLink}
           >
             Fale com nossa equipe no WhatsApp →
@@ -117,99 +133,103 @@ export default function MainLayout() {
 
         {/* Header / Navbar */}
         <header className={styles.header}>
-        <div className={`container ${styles.navWrapper}`}>
-          <Link 
-            to="/" 
-            className={styles.logo}
-            onClick={(e) => handleMenuClick(e, '/')}
-          >
-            <PhoenixLogo size={38} />
-            <span className={styles.logoText}>TF HUB</span>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <nav className={styles.nav}>
-            {menus.map(item => (
-              <Link 
-                key={item.id} 
-                to={item.path} 
-                className={`${styles.navLink} ${location.pathname === item.path ? styles.activeLink : ''}`}
-                onClick={(e) => handleMenuClick(e, item.path)}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-
-          {/* Actions */}
-          <div className={styles.actions}>
-            <button onClick={toggleTheme} className={styles.iconBtn} aria-label="Toggle Theme">
-              {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
-            </button>
-
-            <Link to="/carrinho" className={styles.cartBtn} aria-label="Cart">
-              <ShoppingCart size={20} />
-              {cartItems.length > 0 && <span className={styles.badge}>{cartItems.length}</span>}
+          <div className={`container ${styles.navWrapper}`}>
+            <Link
+              to="/"
+              className={styles.logo}
+              onClick={(e) => handleMenuClick(e, '/')}
+            >
+              <PhoenixLogo size={38} />
+              <span className={styles.logoText}>TF HUB</span>
             </Link>
 
-            {user ? (
-              <div className={styles.userMenu}>
-                <Link to={user.role === 'admin' ? '/admin' : '/cliente'} className={styles.userBtn}>
-                  <img src={user.avatar} alt={user.name} className={styles.avatar} />
-                  <span className={styles.userName}>{user.name.split(' ')[0]}</span>
+            {/* Desktop Navigation */}
+            <nav className={styles.nav} aria-label="Navegação principal">
+              {menus.map(item => (
+                <Link
+                  key={item.id}
+                  to={item.path}
+                  className={`${styles.navLink} ${isNavItemActive(item.path) ? styles.activeLink : ''}`}
+                  onClick={(e) => handleMenuClick(e, item.path)}
+                >
+                  {item.label}
                 </Link>
-                <button onClick={handleLogout} className={styles.iconBtn} title="Sair">
-                  <LogOut size={18} />
-                </button>
-              </div>
-            ) : (
-              <Link to="/login" className="btn btn-primary">
-                <User size={18} />
-                <span>Entrar</span>
-              </Link>
-            )}
+              ))}
+            </nav>
 
-            <button 
-              className={styles.mobileToggle} 
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle menu"
-            >
-              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
+            {/* Actions */}
+            <div className={styles.actions}>
+              <button onClick={toggleTheme} className={styles.iconBtn} aria-label="Alternar tema">
+                {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+              </button>
+
+              {isAdmin && user && (
+                <div className={styles.userMenu}>
+                  <Link to="/admin" className={styles.userBtn} title="Painel Admin">
+                    <ShieldCheck size={16} style={{ color: 'var(--accent)' }} />
+                    <span className={styles.userName}>Admin</span>
+                  </Link>
+                  <button onClick={handleLogout} className={styles.iconBtn} title="Sair">
+                    <LogOut size={18} />
+                  </button>
+                </div>
+              )}
+
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.whatsappCta}
+              >
+                <MessageCircle size={17} />
+                <span>WhatsApp</span>
+              </a>
+
+              <button
+                className={styles.mobileToggle}
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                aria-label="Abrir menu"
+              >
+                {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              </button>
+            </div>
           </div>
-        </div>
         </header>
       </div>
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
         <div className={styles.mobileMenu}>
-          <nav className={styles.mobileNav}>
+          <nav className={styles.mobileNav} aria-label="Menu mobile">
             {menus.map(item => (
-              <Link 
-                key={item.id} 
-                to={item.path} 
-                className={`${styles.mobileNavLink} ${location.pathname === item.path ? styles.activeLink : ''}`}
+              <Link
+                key={item.id}
+                to={item.path}
+                className={`${styles.mobileNavLink} ${isNavItemActive(item.path) ? styles.activeLink : ''}`}
                 onClick={(e) => handleMenuClick(e, item.path)}
               >
                 {item.label}
               </Link>
             ))}
-            {user ? (
-              <Link 
-                to={user.role === 'admin' ? '/admin' : '/cliente'} 
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.mobileWhatsappBtn}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <MessageCircle size={19} />
+              <span>Falar no WhatsApp</span>
+            </a>
+
+            {isAdmin && user && (
+              <Link
+                to="/admin"
                 className={styles.mobileNavLink}
                 onClick={() => setMobileMenuOpen(false)}
               >
-                Minha Conta ({user.name})
-              </Link>
-            ) : (
-              <Link 
-                to="/login" 
-                className={styles.mobileNavLink}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Entrar / Login
+                Painel Admin
               </Link>
             )}
           </nav>
@@ -232,13 +252,22 @@ export default function MainLayout() {
                   <span className={styles.logoText}>TF HUB</span>
                 </div>
                 <p className={styles.footerAbout}>{footer.aboutText}</p>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.footerWhatsapp}
+                >
+                  <MessageCircle size={16} />
+                  <span>Conversar no WhatsApp</span>
+                </a>
               </div>
               <div className={styles.footerLinks}>
                 <h4>Navegação</h4>
                 <ul>
                   {footer.links.map((link, idx) => (
                     <li key={idx}>
-                      <Link 
+                      <Link
                         to={link.path}
                         onClick={(e) => handleMenuClick(e, link.path)}
                       >

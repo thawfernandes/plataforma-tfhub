@@ -55,14 +55,18 @@ export default function AdminDashboardView() {
   const [contentForm, setContentForm]         = useState({ title: '', type: 'article', body: '', imageUrl: '', videoUrl: '', readingTime: '5 min' });
   const [portfolioForm, setPortfolioForm]     = useState({
     name: '',
-    category: 'Site Institucional',
+    category: 'Sites e sistemas',
     client: '',
+    showClient: true,
     address: '',
     description: '',
+    materials: '',
     technologies: '',
     imageUrl: '',
+    videoUrl: '',
     link: '',
     featured: true,
+    published: true,
     year: new Date().getFullYear().toString(),
     status: 'Concluído',
     projectType: 'Site Institucional',
@@ -199,14 +203,18 @@ export default function AdminDashboardView() {
     setContentForm({ title: '', type: 'article', body: '', imageUrl: '', videoUrl: '', readingTime: '5 min' });
     setPortfolioForm({
       name: '',
-      category: 'Site Institucional',
+      category: 'Sites e sistemas',
       client: '',
+      showClient: true,
       address: '',
       description: '',
+      materials: '',
       technologies: '',
       imageUrl: '',
+      videoUrl: '',
       link: '',
       featured: true,
+      published: true,
       year: new Date().getFullYear().toString(),
       status: 'Concluído',
       projectType: 'Site Institucional',
@@ -253,14 +261,18 @@ export default function AdminDashboardView() {
     } else if (type === 'portfolio') {
       setPortfolioForm({
         name: item.name,
-        category: item.category || 'Site Institucional',
+        category: item.category || 'Sites e sistemas',
         client: item.client || '',
+        showClient: item.showClient !== false,
         address: item.address || item.location || '',
         description: item.description,
+        materials: (item.materials || []).join(', '),
         technologies: (item.technologies || []).join(', '),
         imageUrl: (item.images || []).join(', '),
+        videoUrl: item.videoUrl || '',
         link: item.link || '',
         featured: item.featured !== false,
+        published: item.published !== false,
         year: (item.year || '').toString(),
         status: item.status || 'Concluído',
         projectType: item.projectType || item.category || 'Site Institucional',
@@ -936,35 +948,38 @@ export default function AdminDashboardView() {
         </div>
       )}
 
-      {/* Portfolio CRUD with Automatic Website Screenshots */}
+      {/* Portfolio CRUD with Categories, Video, Gallery, Publish & Visibility */}
       {activeTab === 'portfolio' && (
         <div className={styles.splitView}>
           <div className="card">
             <h3>Gerenciar Portfólio ({portfolio.length})</h3>
             <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>
-              Todos os projetos com link recebem automaticamente uma captura de tela em tempo real.
+              Projetos ordenados por posição. Você pode publicar/despublicar, destacar na página inicial, ocultar o nome do cliente e adicionar vídeos ou galerias.
             </p>
             <div className={styles.tableContainer}>
               <table className={styles.table}>
                 <thead>
                   <tr>
+                    <th>Ordem</th>
                     <th>Preview</th>
                     <th>Projeto</th>
-                    <th>Tipo / Cliente</th>
+                    <th>Categoria / Status</th>
                     <th>Ações</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {portfolio.map(proj => {
+                  {[...portfolio].sort((a, b) => (a.order || 0) - (b.order || 0)).map(proj => {
                     const previewImg = thumbnailService.getProjectImage(proj);
+                    const isPublished = proj.published !== false;
                     return (
-                      <tr key={proj.id}>
+                      <tr key={proj.id} style={{ opacity: isPublished ? 1 : 0.6 }}>
+                        <td style={{ fontWeight: 700, width: '48px' }}>#{proj.order || 1}</td>
                         <td style={{ width: '60px' }}>
                           {previewImg ? (
-                            <img 
-                              src={previewImg} 
-                              alt={proj.name} 
-                              style={{ width: '48px', height: '32px', objectFit: 'cover', borderRadius: '4px', border: '1px solid var(--border-color)' }} 
+                            <img
+                              src={previewImg}
+                              alt={proj.name}
+                              style={{ width: '48px', height: '32px', objectFit: 'cover', borderRadius: '4px', border: '1px solid var(--border-color)' }}
                             />
                           ) : (
                             <div style={{ width: '48px', height: '32px', background: 'var(--bg-tertiary)', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
@@ -979,12 +994,53 @@ export default function AdminDashboardView() {
                               {proj.link.replace(/^https?:\/\//, '').replace(/\/$/, '')}
                             </a>
                           )}
+                          <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap', marginTop: '4px' }}>
+                            <span style={{
+                              fontSize: '0.68rem',
+                              padding: '1px 6px',
+                              borderRadius: '999px',
+                              background: isPublished ? 'rgba(16, 185, 129, 0.16)' : 'rgba(239, 68, 68, 0.16)',
+                              color: isPublished ? '#10b981' : '#f87171',
+                              fontWeight: 700
+                            }}>
+                              {isPublished ? 'Publicado' : 'Oculto'}
+                            </span>
+                            {proj.featured !== false && (
+                              <span style={{
+                                fontSize: '0.68rem',
+                                padding: '1px 6px',
+                                borderRadius: '999px',
+                                background: 'var(--accent-light)',
+                                color: 'var(--accent)',
+                                fontWeight: 700
+                              }}>
+                                Destaque
+                              </span>
+                            )}
+                          </div>
                         </td>
                         <td>
-                          <span style={{ fontSize: '0.85rem' }}>{proj.projectType || proj.category}</span>
-                          {proj.client && <span style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)' }}>{proj.client}</span>}
+                          <span style={{ fontSize: '0.82rem', fontWeight: 600 }}>{proj.category || proj.projectType}</span>
+                          {proj.client && (
+                            <span style={{ display: 'block', fontSize: '0.73rem', color: 'var(--text-muted)' }}>
+                              {proj.client} {proj.showClient === false ? '(oculto)' : ''}
+                            </span>
+                          )}
                         </td>
-                        <td>
+                        <td style={{ whiteSpace: 'nowrap' }}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              mockDb.updateItem('portfolio', proj.id, { published: !isPublished });
+                              toast.success(isPublished ? 'Projeto ocultado do site.' : 'Projeto publicado no site!');
+                              loadAllData();
+                            }}
+                            className={styles.editBtn}
+                            title={isPublished ? 'Despublicar (ocultar)' : 'Publicar'}
+                            style={{ fontSize: '0.72rem', padding: '4px 8px' }}
+                          >
+                            {isPublished ? 'Ocultar' : 'Publicar'}
+                          </button>
                           <button onClick={() => handleEdit(proj, 'portfolio')} className={styles.editBtn} title="Editar"><Edit2 size={16} /></button>
                           <button onClick={() => handleDelete('portfolio', proj.id)} className={styles.deleteBtn} title="Excluir"><Trash2 size={16} /></button>
                         </td>
@@ -1000,9 +1056,9 @@ export default function AdminDashboardView() {
             <h3>{isEditing ? 'Editar Projeto' : 'Novo Projeto no Portfólio'}</h3>
             <form onSubmit={(e) => {
               e.preventDefault();
-              const autoImages = portfolioForm.imageUrl.trim() 
+              const autoImages = portfolioForm.imageUrl.trim()
                 ? portfolioForm.imageUrl.split(',').map(s => s.trim()).filter(Boolean)
-                : portfolioForm.link.trim() 
+                : portfolioForm.link.trim()
                   ? [thumbnailService.getWebsiteScreenshot(portfolioForm.link.trim())]
                   : [];
 
@@ -1011,20 +1067,24 @@ export default function AdminDashboardView() {
                 category: portfolioForm.category,
                 projectType: portfolioForm.projectType,
                 client: portfolioForm.client,
+                showClient: portfolioForm.showClient,
                 address: portfolioForm.address,
                 location: portfolioForm.address,
                 description: portfolioForm.description,
+                materials: portfolioForm.materials.split(',').map(m => m.trim()).filter(Boolean),
                 technologies: portfolioForm.technologies.split(',').map(t => t.trim()).filter(Boolean),
                 images: autoImages,
-                link: portfolioForm.link,
+                videoUrl: portfolioForm.videoUrl.trim(),
+                link: portfolioForm.link.trim(),
                 featured: portfolioForm.featured,
+                published: portfolioForm.published,
                 year: parseInt(portfolioForm.year, 10) || new Date().getFullYear(),
                 status: portfolioForm.status,
                 order: parseInt(portfolioForm.order, 10) || 1,
                 slug: portfolioForm.name.toLowerCase().replace(/ /g, '-').replace(/[^a-z0-9-]/g, '')
               });
             }} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-sm)', marginTop: 'var(--spacing-md)' }}>
-              
+
               <div>
                 <label>Nome do Projeto</label>
                 <input type="text" value={portfolioForm.name} onChange={e => setPortfolioForm({ ...portfolioForm, name: e.target.value })} style={inputStyle} required placeholder="Ex: Ranchão de Palha, Fé Menina..." />
@@ -1032,31 +1092,53 @@ export default function AdminDashboardView() {
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                 <div>
-                  <label>Tipo de Projeto</label>
-                  <input type="text" value={portfolioForm.projectType} onChange={e => setPortfolioForm({ ...portfolioForm, projectType: e.target.value })} style={inputStyle} required placeholder="Ex: Loja Virtual, Site Institucional..." />
+                  <label>Categoria</label>
+                  <select value={portfolioForm.category} onChange={e => setPortfolioForm({ ...portfolioForm, category: e.target.value })} style={inputStyle}>
+                    <option value="Sites e sistemas">Sites e sistemas</option>
+                    <option value="Identidade visual e branding">Identidade visual e branding</option>
+                    <option value="Design e redes sociais">Design e redes sociais</option>
+                    <option value="Vídeos e motion design">Vídeos e motion design</option>
+                    <option value="Outros projetos">Outros projetos</option>
+                  </select>
                 </div>
                 <div>
-                  <label>Cliente</label>
-                  <input type="text" value={portfolioForm.client} onChange={e => setPortfolioForm({ ...portfolioForm, client: e.target.value })} style={inputStyle} placeholder="Ex: Restaurante..." />
+                  <label>Subtipo / Formato</label>
+                  <input type="text" value={portfolioForm.projectType} onChange={e => setPortfolioForm({ ...portfolioForm, projectType: e.target.value })} style={inputStyle} required placeholder="Ex: Loja Virtual, Identidade Visual..." />
                 </div>
               </div>
 
-              <div>
-                <label>Endereço / Localização (Opcional)</label>
-                <input type="text" value={portfolioForm.address} onChange={e => setPortfolioForm({ ...portfolioForm, address: e.target.value })} style={inputStyle} placeholder="Ex: 398 Av. Goiás" />
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                <div>
+                  <label>Cliente (Opcional)</label>
+                  <input type="text" value={portfolioForm.client} onChange={e => setPortfolioForm({ ...portfolioForm, client: e.target.value })} style={inputStyle} placeholder="Deixe vazio se confidencial" />
+                </div>
+                <div>
+                  <label>Endereço / Localização (Opcional)</label>
+                  <input type="text" value={portfolioForm.address} onChange={e => setPortfolioForm({ ...portfolioForm, address: e.target.value })} style={inputStyle} placeholder="Ex: 398 Av. Goiás" />
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <input
+                  type="checkbox"
+                  id="showClientProject"
+                  checked={portfolioForm.showClient}
+                  onChange={e => setPortfolioForm({ ...portfolioForm, showClient: e.target.checked })}
+                />
+                <label htmlFor="showClientProject" style={{ cursor: 'pointer', fontSize: '0.84rem' }}>Exibir nome do cliente publicamente</label>
               </div>
 
               <div>
                 <label style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <span>Link do Site / Aplicação (Gera Foto Automática)</span>
+                  <span>Link do Site / Aplicação (Opcional — gera foto automática)</span>
                   <span style={{ color: 'var(--accent)', fontSize: '0.75rem' }}>✨ Snapshot automático</span>
                 </label>
-                <input 
-                  type="url" 
-                  value={portfolioForm.link} 
-                  onChange={e => setPortfolioForm({ ...portfolioForm, link: e.target.value })} 
-                  style={inputStyle} 
-                  placeholder="https://exemplo.com.br" 
+                <input
+                  type="url"
+                  value={portfolioForm.link}
+                  onChange={e => setPortfolioForm({ ...portfolioForm, link: e.target.value })}
+                  style={inputStyle}
+                  placeholder="https://exemplo.com.br"
                 />
               </div>
 
@@ -1066,9 +1148,9 @@ export default function AdminDashboardView() {
                   <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', marginBottom: '6px' }}>
                     📸 Pré-visualização da foto gerada automaticamente:
                   </span>
-                  <img 
-                    src={thumbnailService.getWebsiteScreenshot(portfolioForm.link)} 
-                    alt="Preview automático" 
+                  <img
+                    src={thumbnailService.getWebsiteScreenshot(portfolioForm.link)}
+                    alt="Preview automático"
                     style={{ width: '100%', height: '140px', objectFit: 'cover', borderRadius: '6px', border: '1px solid var(--border-color)' }}
                     onError={(e) => {
                       e.target.src = thumbnailService.getFallbackScreenshot(portfolioForm.link);
@@ -1078,17 +1160,27 @@ export default function AdminDashboardView() {
               )}
 
               <div>
-                <label>URL de Imagem Customizada (Opcional, substitui a foto automática)</label>
-                <input type="text" value={portfolioForm.imageUrl} onChange={e => setPortfolioForm({ ...portfolioForm, imageUrl: e.target.value })} style={inputStyle} placeholder="Deixe em branco para usar a foto automática do link" />
+                <label>Imagens / Galeria (URLs separadas por vírgula — opcional)</label>
+                <input type="text" value={portfolioForm.imageUrl} onChange={e => setPortfolioForm({ ...portfolioForm, imageUrl: e.target.value })} style={inputStyle} placeholder="https://capa.jpg, https://galeria-2.jpg" />
               </div>
 
               <div>
-                <label>Descrição do Projeto</label>
+                <label>Vídeo de Apresentação (URL MP4 ou YouTube — opcional)</label>
+                <input type="url" value={portfolioForm.videoUrl} onChange={e => setPortfolioForm({ ...portfolioForm, videoUrl: e.target.value })} style={inputStyle} placeholder="https://youtube.com/watch?v=... ou .mp4" />
+              </div>
+
+              <div>
+                <label>Breve Descrição do Projeto</label>
                 <textarea rows="3" value={portfolioForm.description} onChange={e => setPortfolioForm({ ...portfolioForm, description: e.target.value })} style={{ ...inputStyle, resize: 'vertical' }} required placeholder="Detalhes do que foi desenvolvido..." />
               </div>
 
               <div>
-                <label>Tecnologias (separadas por vírgula)</label>
+                <label>Materiais Desenvolvidos (separados por vírgula)</label>
+                <input type="text" value={portfolioForm.materials} onChange={e => setPortfolioForm({ ...portfolioForm, materials: e.target.value })} style={inputStyle} placeholder="Logo, Paleta de cores, Posts para Instagram, Site responsivo..." />
+              </div>
+
+              <div>
+                <label>Tecnologias (separadas por vírgula — opcional)</label>
                 <input type="text" value={portfolioForm.technologies} onChange={e => setPortfolioForm({ ...portfolioForm, technologies: e.target.value })} style={inputStyle} placeholder="React, Vite, CSS Modules..." />
               </div>
 
@@ -1110,14 +1202,25 @@ export default function AdminDashboardView() {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '6px' }}>
-                <input 
-                  type="checkbox" 
-                  id="featuredProject"
-                  checked={portfolioForm.featured} 
-                  onChange={e => setPortfolioForm({ ...portfolioForm, featured: e.target.checked })} 
-                />
-                <label htmlFor="featuredProject" style={{ cursor: 'pointer', fontSize: '0.85rem' }}>Exibir na Página Inicial (Destaque)</label>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginTop: '6px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <input
+                    type="checkbox"
+                    id="publishedProject"
+                    checked={portfolioForm.published}
+                    onChange={e => setPortfolioForm({ ...portfolioForm, published: e.target.checked })}
+                  />
+                  <label htmlFor="publishedProject" style={{ cursor: 'pointer', fontSize: '0.85rem' }}>Publicado (visível no portfólio)</label>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <input
+                    type="checkbox"
+                    id="featuredProject"
+                    checked={portfolioForm.featured}
+                    onChange={e => setPortfolioForm({ ...portfolioForm, featured: e.target.checked })}
+                  />
+                  <label htmlFor="featuredProject" style={{ cursor: 'pointer', fontSize: '0.85rem' }}>Exibir na Página Inicial (Destaque)</label>
+                </div>
               </div>
 
               <div style={{ display: 'flex', gap: 8, marginTop: '1rem' }}>

@@ -1,38 +1,30 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import { ServiceCard, Modal, Textarea, Input, Button } from '../../../components/index';
-import { useToast } from '../../../components/Toast/Toast';
-import { mockDb } from '../../../services/mockDb';
+import { buildWhatsAppUrl, buildServiceWhatsAppUrl } from '../../../utils/whatsappHelper';
 import styles from './SectionShared.module.css';
 
 export default function ServicesSection({ services }) {
   const [selected, setSelected] = useState(null);
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [loading, setLoading] = useState(false);
-  const { toast } = useToast();
+  const [form, setForm] = useState({ name: '', message: '' });
 
   const handleQuote = (service) => {
     setSelected(service);
-    setForm({ name: '', email: '', message: '' });
+    setForm({ name: '', message: '' });
   };
 
-  const handleSubmit = async () => {
-    if (!form.name || !form.email) {
-      toast.error('Preencha nome e e-mail para continuar.');
-      return;
-    }
-    setLoading(true);
-    await new Promise(r => setTimeout(r, 800)); // simula envio
-    mockDb.addItem('quotes', {
-      serviceId: selected.id,
-      serviceName: selected.name,
-      ...form,
-      status: 'pending',
-      createdAt: new Date().toISOString(),
-    });
-    toast.success('Orçamento enviado! Retornaremos em até 24 horas.');
-    setLoading(false);
+  const handleSendWhatsApp = () => {
+    const serviceName = selected?.name || 'serviços da TF HUB';
+    const parts = [
+      `Olá! Estava no site da TF HUB e gostaria de conversar sobre o serviço "${serviceName}".`
+    ];
+    if (form.name.trim()) parts.push(`Meu nome: ${form.name.trim()}`);
+    if (form.message.trim()) parts.push(`Sobre o projeto: ${form.message.trim()}`);
+    parts.push('Poderiam me passar mais informações e valores?');
+
+    const url = buildWhatsAppUrl(parts.join('\n\n'));
+    window.open(url, '_blank', 'noopener,noreferrer');
     setSelected(null);
   };
 
@@ -59,7 +51,7 @@ export default function ServicesSection({ services }) {
         </div>
       </div>
 
-      {/* Quote Modal */}
+      {/* WhatsApp Quote Modal */}
       <Modal
         open={!!selected}
         onClose={() => setSelected(null)}
@@ -68,43 +60,55 @@ export default function ServicesSection({ services }) {
         footer={
           <>
             <Button variant="secondary" onClick={() => setSelected(null)}>Cancelar</Button>
-            <Button variant="primary" loading={loading} onClick={handleSubmit}>Enviar Orçamento</Button>
+            <a
+              href={buildServiceWhatsAppUrl(selected?.name)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn"
+              style={{
+                background: '#25d366',
+                color: '#06210f',
+                fontWeight: 800,
+                gap: '6px',
+                textDecoration: 'none'
+              }}
+              onClick={(e) => {
+                e.preventDefault();
+                handleSendWhatsApp();
+              }}
+            >
+              <MessageCircle size={17} />
+              <span>Conversar no WhatsApp</span>
+            </a>
           </>
         }
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-            Preencha os dados abaixo e nossa equipe entrará em contato em até <strong>24 horas</strong>.
+            Todas as solicitações e orçamentos são atendidos diretamente pelo nosso <strong>WhatsApp oficial</strong>. Se preferir, preencha os detalhes abaixo para agilizar a conversa (você poderá editar a mensagem antes de enviar).
           </p>
           <Input
-            label="Seu nome"
+            label="Seu nome (opcional)"
             placeholder="Como devemos te chamar?"
             value={form.name}
             onChange={e => setForm(p => ({ ...p, name: e.target.value }))}
           />
-          <Input
-            label="E-mail"
-            type="email"
-            placeholder="seu@email.com"
-            value={form.email}
-            onChange={e => setForm(p => ({ ...p, email: e.target.value }))}
-          />
           <Textarea
-            label="Descreva seu projeto"
-            placeholder="O que você precisa? Quanto maior o detalhe, mais preciso será o orçamento."
+            label="Conte um pouco sobre seu projeto (opcional)"
+            placeholder="O que você precisa? Quanto maior o detalhe, mais rápido conseguimos te ajudar."
             value={form.message}
             onChange={e => setForm(p => ({ ...p, message: e.target.value }))}
             rows={4}
           />
           <div style={{
-            background: 'rgba(0,240,255,0.06)',
-            border: '1px solid rgba(0,240,255,0.15)',
+            background: 'rgba(37, 211, 102, 0.08)',
+            border: '1px solid rgba(37, 211, 102, 0.25)',
             borderRadius: 10,
             padding: '0.875rem',
             fontSize: '0.85rem',
             color: 'var(--text-secondary)'
           }}>
-            💡 <strong>Como funciona:</strong> Após análise e aprovação da proposta, o pagamento integral (100%) viabiliza o início imediato do desenvolvimento e entrega do projeto com garantia e suporte.
+            💡 <strong>Atendimento direto:</strong> Ao clicar em <em>Conversar no WhatsApp</em>, a conversa já abre com o serviço selecionado pronto para você enviar.
           </div>
         </div>
       </Modal>

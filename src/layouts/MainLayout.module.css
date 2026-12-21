@@ -127,13 +127,15 @@
 
 .nav {
   display: flex;
-  gap: var(--spacing-lg);
+  align-items: center;
+  gap: 1.35rem;
 }
 
 .navLink {
   color: var(--text-secondary);
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
+  white-space: nowrap;
 }
 
 .navLink:hover, .activeLink {
@@ -246,6 +248,64 @@
   color: var(--text-primary);
 }
 
+.whatsappCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.58rem 1.05rem;
+  border-radius: 999px;
+  background: #25d366;
+  color: #06210f;
+  font-size: 0.86rem;
+  font-weight: 800;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.28);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.whatsappCta:hover {
+  transform: translateY(-1px);
+  background: #2ee071;
+  box-shadow: 0 6px 22px rgba(37, 211, 102, 0.42);
+}
+
+.mobileWhatsappBtn {
+  margin-top: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: #25d366;
+  color: #06210f;
+  font-size: 1rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.footerWhatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: flex-start;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 211, 102, 0.4);
+  background: rgba(37, 211, 102, 0.1);
+  color: #25d366;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.footerWhatsapp:hover {
+  background: rgba(37, 211, 102, 0.2);
+  transform: translateY(-1px);
+}
+
 .mobileToggle {
   display: none;
   color: var(--text-primary);
@@ -344,7 +404,7 @@
   font-size: 0.875rem;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1080px) {
   .nav {
     display: none;
   }
@@ -353,6 +413,15 @@
   }
   .userName {
     display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .whatsappCta span {
+    display: none;
+  }
+  .whatsappCta {
+    padding: 0.55rem;
   }
   .footerGrid {
     grid-template-columns: 1fr;

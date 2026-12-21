@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, Check, ExternalLink, MapPin } from 'lucide-react';
+import { ArrowRight, Check, ExternalLink, MapPin, MessageCircle, Play } from 'lucide-react';
 import Button from '../Button/Button';
 import { thumbnailService } from '../../services/thumbnailService';
+import { buildProjectWhatsAppUrl } from '../../utils/whatsappHelper';
 import styles from './Cards.module.css';
 
 // ─── ServiceCard ─────────────────────────────────────────────────────────────
@@ -109,10 +109,19 @@ export function PortfolioCard({ project, onLearnMore }) {
   };
 
   const hasImage = !!imgSrc && !imgError;
+  const hasVideo = !!project.videoUrl;
+  const tagsToShow = (project.materials && project.materials.length > 0)
+    ? project.materials
+    : (project.technologies || []);
+  const whatsappUrl = buildProjectWhatsAppUrl(project.name);
 
   return (
     <article className={styles.portfolioCard}>
-      <div className={styles.portfolioImageWrapper}>
+      <div
+        className={styles.portfolioImageWrapper}
+        onClick={() => onLearnMore && onLearnMore(project)}
+        style={{ cursor: onLearnMore ? 'pointer' : 'default' }}
+      >
         {hasImage ? (
           <img
             src={imgSrc}
@@ -124,19 +133,30 @@ export function PortfolioCard({ project, onLearnMore }) {
         ) : (
           <ProjectImagePlaceholder name={project.name} />
         )}
+        {hasVideo && (
+          <div className={styles.playOverlay}>
+            <span className={styles.playBtn}><Play size={20} fill="currentColor" /></span>
+          </div>
+        )}
         <div className={styles.portfolioImageOverlay} />
       </div>
       
       <div className={styles.portfolioBody}>
         <div className={styles.portfolioMeta}>
-          <span className={styles.portfolioCategory}>{project.category}</span>
+          <span className={styles.portfolioCategory}>{project.category || project.projectType}</span>
           {project.year && <span className={styles.portfolioYear}>{project.year}</span>}
         </div>
         
         <h3 className={styles.portfolioTitle}>{project.name}</h3>
+
+        {project.projectType && project.projectType !== project.category && (
+          <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '-4px', marginBottom: '6px', display: 'block' }}>
+            {project.projectType}
+          </span>
+        )}
         
         {(project.address || project.location) && (
-          <div style={{ fontSize: '0.8rem', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '-4px', marginBottom: '8px', fontWeight: 500 }}>
+          <div style={{ fontSize: '0.8rem', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '-2px', marginBottom: '8px', fontWeight: 500 }}>
             <MapPin size={13} style={{ flexShrink: 0 }} />
             <span>{project.address || project.location}</span>
           </div>
@@ -144,41 +164,64 @@ export function PortfolioCard({ project, onLearnMore }) {
 
         <p className={styles.portfolioDesc}>{project.description}</p>
         
-        <div className={styles.techList}>
-          {project.technologies?.slice(0, 3).map((t, i) => (
-            <span key={i} className={styles.techTag}>{t}</span>
-          ))}
-          {project.technologies?.length > 3 && (
-            <span className={styles.techTagMore}>+{project.technologies.length - 3}</span>
-          )}
-        </div>
+        {tagsToShow.length > 0 && (
+          <div className={styles.techList}>
+            {tagsToShow.slice(0, 3).map((t, i) => (
+              <span key={i} className={styles.techTag}>{t}</span>
+            ))}
+            {tagsToShow.length > 3 && (
+              <span className={styles.techTagMore}>+{tagsToShow.length - 3}</span>
+            )}
+          </div>
+        )}
       </div>
 
-      <div className={styles.portfolioFooter}>
-        {project.link ? (
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-secondary btn-sm"
-            style={{ padding: '6px 12px', fontSize: '0.8rem', flex: 1, gap: '4px' }}
+      <div className={styles.portfolioFooter} style={{ flexDirection: 'column', gap: '8px' }}>
+        <div style={{ display: 'flex', gap: '8px', width: '100%' }}>
+          <button
+            type="button"
+            onClick={() => onLearnMore && onLearnMore(project)}
+            className="btn btn-primary btn-sm"
+            style={{ padding: '8px 12px', fontSize: '0.82rem', flex: 1, gap: '6px', fontWeight: 700 }}
           >
-            <span>Visitar</span>
-            <ExternalLink size={12} />
-          </a>
-        ) : (
-          <div style={{ flex: 1 }} />
-        )}
-        
-        <button
-          type="button"
-          onClick={() => onLearnMore && onLearnMore(project)}
-          className="btn btn-primary btn-sm"
-          style={{ padding: '6px 12px', fontSize: '0.8rem', flex: 1, gap: '4px' }}
+            <span>Conhecer projeto</span>
+            <ArrowRight size={13} />
+          </button>
+
+          {project.link && (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-secondary btn-sm"
+              style={{ padding: '8px 10px', fontSize: '0.82rem', gap: '4px' }}
+              title="Abrir projeto online"
+              aria-label={`Abrir ${project.name}`}
+            >
+              <ExternalLink size={14} />
+            </a>
+          )}
+        </div>
+
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-secondary btn-sm"
+          style={{
+            padding: '8px 12px',
+            fontSize: '0.8rem',
+            width: '100%',
+            gap: '6px',
+            borderColor: 'rgba(37, 211, 102, 0.45)',
+            color: '#25d366',
+            fontWeight: 700,
+            background: 'rgba(37, 211, 102, 0.08)'
+          }}
         >
-          <span>Saiba Mais</span>
-          <ArrowRight size={12} />
-        </button>
+          <MessageCircle size={14} />
+          <span>Conversar sobre esse design</span>
+        </a>
       </div>
     </article>
   );

@@ -7,19 +7,23 @@ import museCoverImg from '../assets/muse-article-cover.jpg';
 
 const INITIAL_MENUS = [
   { id: '1', label: 'Início', path: '/' },
-  { id: '2', label: 'Produtos', path: '/produtos' },
-  { id: '3', label: 'Serviços', path: '/servicos' },
-  { id: '4', label: 'Conteúdo', path: '/conteudo' },
-  { id: '5', label: 'Portfólio', path: '/portfolio' },
-  { id: '6', label: 'Certificados', path: '/certificados' }
+  { id: '2', label: 'Portfólio', path: '/#portfolio' },
+  { id: '3', label: 'Soluções', path: '/#produtos' },
+  { id: '4', label: 'Serviços', path: '/#servicos' },
+  { id: '5', label: 'Quem somos', path: '/#sobre-nos' },
+  { id: '6', label: 'Conteúdo', path: '/#conteudo' },
+  { id: '7', label: 'Contato', path: '/#contato' }
 ];
 
 const INITIAL_FOOTER = {
   aboutText: 'TF Hub - Soluções completas em tecnologia, desenvolvimento de sistemas, cursos e consultoria técnica corporativa.',
   links: [
-    { label: 'Sobre Nós', path: '/#sobre-nos' },
+    { label: 'Portfólio', path: '/#portfolio' },
+    { label: 'Soluções prontas para uso', path: '/#produtos' },
+    { label: 'Serviços', path: '/#servicos' },
+    { label: 'Quem somos', path: '/#sobre-nos' },
+    { label: 'Centro de conteúdo', path: '/#conteudo' },
     { label: 'Contato', path: '/#contato' },
-    { label: 'Área do Cliente', path: '/cliente' },
     { label: 'Painel Admin', path: '/admin' }
   ],
   copyright: '© 2026 TF Hub. Todos os direitos reservados.'
@@ -46,7 +50,7 @@ const INITIAL_PRODUCTS = [
       fullDescription: 'O TF Arrecada+ é um sistema completo e de alta performance desenvolvido para quem deseja gerenciar campanhas de rifas, sorteios e arrecadações coletivas com total segurança, transparência e profissionalismo. Com interface limpa e intuitiva, facilita tanto a criação quanto a participação de doadores e compradores.',
       features: 'Realização de sorteios automatizados diretamente na própria plataforma (sorteador integrado em tempo real)\nCriação de campanhas personalizadas com metas de arrecadação\nSistema automatizado de escolha e reserva de números de rifa\nIntegração simples para chaves PIX de recebimento imediato\nPainel financeiro com controle de arrecadações em tempo real\nDesign 100% responsivo para celulares, tablets e computadores\nExportação de relatórios de doadores e participantes em PDF e Excel',
       requirements: 'Apenas um dispositivo conectado à internet (Celular, Tablet ou Computador)\nNavegador web moderno (Google Chrome, Safari, Edge, Opera ou Firefox)\nSem necessidade de servidores complexos ou instalações pesadas (100% pronto para uso)',
-      faqs: 'Como recebo o sistema após a compra? | Após a aprovação do seu comprovante de pagamento, o instalador e código-fonte estarão liberados imediatamente na sua Área do Cliente.\nO sistema possui limite de campanhas ou rifas? | Não, o sistema é seu para uso vitalício, permitindo criar quantas campanhas e rifas desejar sem custos adicionais.\nComo é feito o suporte e atualizações? | Você terá 6 meses de suporte gratuito para instalação e configurações, além de atualizações gratuitas para correções de segurança.',
+      faqs: 'Como recebo o sistema após a compra? | Após a aprovação do seu comprovante de pagamento, o acesso e os arquivos são liberados diretamente pelo WhatsApp oficial da TF Hub.\nO sistema possui limite de campanhas ou rifas? | Não, o sistema é seu para uso vitalício, permitindo criar quantas campanhas e rifas desejar sem custos adicionais.\nComo é feito o suporte e atualizações? | Você terá 6 meses de suporte gratuito para instalação e configurações, além de atualizações gratuitas para correções de segurança.',
       futureVersions: 'Integração automática com gateways de pagamento (Mercado Pago / Stripe)\nSistema de cotas premiadas e bilhetes da sorte automáticos\nDisparo de notificações automáticas via WhatsApp API'
     }
   }
@@ -218,66 +222,82 @@ const INITIAL_PORTFOLIO = [
     id: 'port_femenina',
     name: 'Fé Menina',
     slug: 'fe-menina',
-    category: 'Loja Virtual',
+    category: 'Sites e sistemas',
+    projectType: 'Loja Virtual',
     client: 'Fé Menina Modas',
+    showClient: true,
     description: 'Loja online desenvolvida com foco em identidade visual elegante, experiência de compra intuitiva e design moderno.',
+    materials: ['Loja virtual responsiva', 'Identidade visual aplicada', 'Catálogo de produtos'],
     technologies: ['React', 'Vite', 'Vanilla CSS', 'Responsive Design'],
     images: [thumbnailService.getWebsiteScreenshot('https://femenina-loja.vercel.app/')],
+    videoUrl: '',
     link: 'https://femenina-loja.vercel.app/',
     featured: true,
+    published: true,
     year: 2026,
     status: 'Concluído',
-    projectType: 'Loja Virtual',
     order: 1
   },
   {
     id: 'port_espirito_santo',
     name: 'Meu Amigo, Espírito Santo',
     slug: 'meu-amigo-espirito-santo',
-    category: 'Plataforma Web',
+    category: 'Sites e sistemas',
+    projectType: 'Plataforma Web',
     client: 'Comunidade Cristã',
+    showClient: true,
     description: 'Plataforma interativa desenvolvida para tornar o estudo bíblico mais próximo, acolhedor e envolvente através de uma experiência diferenciada.',
+    materials: ['Plataforma interativa', 'Experiência de leitura', 'Interface responsiva'],
     technologies: ['HTML5', 'Javascript', 'TailwindCSS', 'GitHub Pages'],
     images: [thumbnailService.getWebsiteScreenshot('https://thawfernandes.github.io/meu-amigo-espirito-santo./')],
+    videoUrl: '',
     link: 'https://thawfernandes.github.io/meu-amigo-espirito-santo./',
     featured: true,
+    published: true,
     year: 2025,
     status: 'Concluído',
-    projectType: 'Plataforma Web',
     order: 2
   },
   {
     id: 'port_ranchao_palha',
     name: 'Ranchão de Palha',
     slug: 'ranchao-de-palha',
-    category: 'Site Institucional',
+    category: 'Sites e sistemas',
+    projectType: 'Site Institucional',
     client: 'Ranchão de Palha Restaurante',
+    showClient: true,
     address: '398 Av. Goiás',
     location: '398 Av. Goiás',
     description: 'Site criado para o restaurante Ranchão de Palha (398 Av. Goiás), destacando cardápio, identidade visual, informações de contato e presença digital.',
+    materials: ['Site institucional', 'Cardápio digital', 'Presença online'],
     technologies: ['React', 'CSS Modules', 'SEO Optimization', 'Interactive Menu'],
     images: [thumbnailService.getWebsiteScreenshot('https://ranchaodepalhafood.lovable.app/')],
+    videoUrl: '',
     link: 'https://ranchaodepalhafood.lovable.app/',
     featured: true,
+    published: true,
     year: 2026,
     status: 'Concluído',
-    projectType: 'Site Institucional',
     order: 3
   },
   {
     id: 'port_arrecada',
     name: 'TF Arrecada+',
     slug: 'tf-arrecada-mais',
-    category: 'Sistema Web',
-    client: 'TF Hub Crowdfunding',
+    category: 'Sites e sistemas',
+    projectType: 'Sistema Web',
+    client: 'TF Hub',
+    showClient: true,
     description: 'Sistema desenvolvido para gerenciamento de rifas e arrecadações, oferecendo uma experiência simples, organizada e intuitiva.',
+    materials: ['Sistema web completo', 'Painel de campanhas', 'Sorteador integrado'],
     technologies: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Payments Integration'],
     images: [thumbnailService.getWebsiteScreenshot('https://thawfernandes.github.io/TF-Arrecada-/login')],
+    videoUrl: '',
     link: 'https://thawfernandes.github.io/TF-Arrecada-/login',
     featured: true,
+    published: true,
     year: 2026,
     status: 'Concluído',
-    projectType: 'Sistema Web',
     order: 4
   }
 ];
@@ -287,8 +307,8 @@ const INITIAL_PORTFOLIO = [
 const INITIAL_CERTIFICATES = [];
 
 const INITIAL_FAQ = [
-  { id: '1', question: 'Como recebo meus produtos digitais?', answer: 'Assim que o pagamento for confirmado, os arquivos e acessos serão liberados automaticamente na sua Área do Cliente.' },
-  { id: '2', question: 'Os sistemas possuem suporte técnico?', answer: 'Sim, todos os sistemas comercializados contam com suporte especializado via ticket e atualizações inclusas conforme o plano.' }
+  { id: '1', question: 'Como recebo meus produtos digitais?', answer: 'Assim que o pagamento for confirmado, nossa equipe envia os arquivos e acessos diretamente pelo WhatsApp oficial da TF Hub.' },
+  { id: '2', question: 'Os sistemas possuem suporte técnico?', answer: 'Sim, todos os sistemas comercializados contam com suporte especializado pelo WhatsApp oficial da TF Hub e atualizações inclusas conforme o plano.' }
 ];
 
 // Depoimentos — começa vazio.
@@ -336,7 +356,7 @@ const INITIAL_SETTINGS = {
     '✓ Suporte especializado',
     '✓ Tecnologia & Design moderno'
   ],
-  contractText: 'CONTRATO DE PRESTAÇÃO DE SERVIÇOS E LICENCIAMENTO DE SOFTWARE\n\n1. OBJETO\nO presente contrato tem por objeto o licenciamento de uso do software comercialmente denominado "TF Arrecada+" ou outros produtos e sistemas comercializados pela TF Hub, além de serviços associados de tecnologia e design.\n\n2. PAGAMENTO E VALORES\nO licenciamento do software ou contratação de serviço é concedido mediante o pagamento integral de 100% do valor acordado nas políticas comerciais. A liberação imediata dos acessos, credenciais de uso, links de sistema, arquivos para download ou o início dos serviços personalizados ocorre exclusivamente após a confirmação integral (100%) do pagamento.\n\n3. SUPORTE E ATUALIZAÇÕES\nO licenciado terá direito a suporte técnico pelo período acordado no ato da compra para instalação, configuração e esclarecimento de dúvidas. Atualizações futuras corretivas e de segurança serão disponibilizadas na Área do Cliente.\n\n4. PROPRIEDADE INTELECTUAL\nTodos os direitos de propriedade intelectual sobre os códigos-fonte, designs e sistemas desenvolvidos permanecem sob titularidade exclusiva da TF Hub, sendo concedida uma licença de uso individual ao cliente.',
+  contractText: 'CONTRATO DE PRESTAÇÃO DE SERVIÇOS E LICENCIAMENTO DE SOFTWARE\n\n1. OBJETO\nO presente contrato tem por objeto o licenciamento de uso do software comercialmente denominado "TF Arrecada+" ou outros produtos e sistemas comercializados pela TF Hub, além de serviços associados de tecnologia e design.\n\n2. PAGAMENTO E VALORES\nO licenciamento do software ou contratação de serviço é concedido mediante o pagamento integral de 100% do valor acordado nas políticas comerciais. A liberação imediata dos acessos, credenciais de uso, links de sistema, arquivos para download ou o início dos serviços personalizados ocorre exclusivamente após a confirmação integral (100%) do pagamento.\n\n3. SUPORTE E ATUALIZAÇÕES\nO licenciado terá direito a suporte técnico pelo período acordado no ato da compra para instalação, configuração e esclarecimento de dúvidas. Atualizações futuras corretivas e de segurança serão disponibilizadas diretamente pelo WhatsApp oficial da TF Hub.\n\n4. PROPRIEDADE INTELECTUAL\nTodos os direitos de propriedade intelectual sobre os códigos-fonte, designs e sistemas desenvolvidos permanecem sob titularidade exclusiva da TF Hub, sendo concedida uma licença de uso individual ao cliente.',
   resendApiKey: '',
   resendSenderEmail: 'noreply@tfhub.com.br',
   mercadoPagoAccessToken: '',
@@ -436,6 +456,20 @@ class MockDb {
           p.images = [thumbnailService.getWebsiteScreenshot(p.link)];
           changed = true;
         }
+        // Normalize existing web projects into 'Sites e sistemas' while keeping projectType
+        if (['Loja Virtual', 'Plataforma Web', 'Site Institucional', 'Sistema Web'].includes(p.category)) {
+          p.projectType = p.projectType || p.category;
+          p.category = 'Sites e sistemas';
+          changed = true;
+        }
+        if (typeof p.published === 'undefined') {
+          p.published = true;
+          changed = true;
+        }
+        if (typeof p.showClient === 'undefined') {
+          p.showClient = true;
+          changed = true;
+        }
         return p;
       });
       if (changed) {
@@ -443,11 +477,26 @@ class MockDb {
       }
     }
 
-    // Safe migration: update footer link for 'Sobre Nós' if it is old
+    // Safe migration: update menus and footer to the reorganized TF Hub structure (remove Área do Cliente)
+    const currentMenus = JSON.parse(localStorage.getItem('tf_menus')) || [];
+    const hasOldMenus = currentMenus.length === 0 ||
+      currentMenus.some(m => m.path === '/certificados' || m.label === 'Produtos' || m.path === '/portfolio');
+    if (hasOldMenus) {
+      localStorage.setItem('tf_menus', JSON.stringify(INITIAL_MENUS));
+    }
+
+    // Safe migration: update footer links (remove Área do Cliente)
     const currentFooter = JSON.parse(localStorage.getItem('tf_footer')) || {};
-    if (currentFooter.links && currentFooter.links.some(l => l.label === 'Sobre Nós' && l.path === '/')) {
-      currentFooter.links = currentFooter.links.map(l => l.label === 'Sobre Nós' ? { ...l, path: '/#sobre-nos' } : l);
-      localStorage.setItem('tf_footer', JSON.stringify(currentFooter));
+    if (
+      !currentFooter.links ||
+      currentFooter.links.some(l => l.path === '/cliente' || (l.label === 'Sobre Nós' && l.path === '/'))
+    ) {
+      const mergedFooter = {
+        ...INITIAL_FOOTER,
+        ...currentFooter,
+        links: INITIAL_FOOTER.links
+      };
+      localStorage.setItem('tf_footer', JSON.stringify(mergedFooter));
     }
 
     // Safe migration: seed/reset products if they have old fictional ones or lack prod_arrecada
@@ -459,7 +508,12 @@ class MockDb {
 
     // Safe migration: add new settings properties or update contractText if it contains old 50% terms
     const currentSettingsData = JSON.parse(localStorage.getItem('tf_settings')) || {};
-    if (!currentSettingsData.contractText || currentSettingsData.contractText.includes('50%') || !currentSettingsData.hasOwnProperty('youtubeChannelId')) {
+    if (
+      !currentSettingsData.contractText ||
+      currentSettingsData.contractText.includes('50%') ||
+      currentSettingsData.contractText.includes('Área do Cliente') ||
+      !currentSettingsData.hasOwnProperty('youtubeChannelId')
+    ) {
       const mergedSettings = {
         ...INITIAL_SETTINGS,
         ...currentSettingsData,
@@ -487,7 +541,26 @@ class MockDb {
       storedProds[arrecadaIdx].metadata.downloadUrl = 'https://thawfernandes.github.io/TF-Arrecada-/';
       storedProds[arrecadaIdx].metadata.features = 'Realização de sorteios automatizados diretamente na própria plataforma (sorteador integrado em tempo real)\nCriação de campanhas personalizadas com metas de arrecadação\nSistema automatizado de escolha e reserva de números de rifa\nIntegração simples para chaves PIX de recebimento imediato\nPainel financeiro com controle de arrecadações em tempo real\nDesign 100% responsivo para celulares, tablets e computadores\nExportação de relatórios de doadores e participantes em PDF e Excel';
       storedProds[arrecadaIdx].metadata.requirements = 'Apenas um dispositivo conectado à internet (Celular, Tablet ou Computador)\nNavegador web moderno (Google Chrome, Safari, Edge, Opera ou Firefox)\nSem necessidade de servidores complexos ou instalações pesadas (100% pronto para uso)';
+      if (storedProds[arrecadaIdx].metadata.faqs?.includes('Área do Cliente')) {
+        storedProds[arrecadaIdx].metadata.faqs = INITIAL_PRODUCTS[0].metadata.faqs;
+      }
       localStorage.setItem('tf_products', JSON.stringify(storedProds));
+    }
+
+    // Safe migration: update FAQ answers that still reference the removed Área do Cliente
+    const storedFaq = JSON.parse(localStorage.getItem('tf_faq')) || [];
+    const hasOldFaq = storedFaq.some(f => f.answer?.includes('Área do Cliente') || f.answer?.includes('via ticket'));
+    if (hasOldFaq) {
+      const updatedFaq = storedFaq.map(f => {
+        if (f.id === '1' && f.answer?.includes('Área do Cliente')) {
+          return { ...f, answer: INITIAL_FAQ[0].answer };
+        }
+        if (f.id === '2' && f.answer?.includes('via ticket')) {
+          return { ...f, answer: INITIAL_FAQ[1].answer };
+        }
+        return f;
+      });
+      localStorage.setItem('tf_faq', JSON.stringify(updatedFaq));
     }
 
     // Ensure port_arrecada link points to login

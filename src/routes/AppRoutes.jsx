@@ -4,16 +4,13 @@ import MainLayout from '../layouts/MainLayout';
 import AdminLayout from '../layouts/AdminLayout';
 import { PrivateRoute } from './PrivateRoute';
 
-// Lazy loading views for high performance
 import HomeView from '../modules/institutional/views/HomeView';
 import ProductsListView from '../modules/products/views/ProductsListView';
-import CartView from '../modules/products/views/CartView';
 import ServicesListView from '../modules/services/views/ServicesListView';
 import ContentHubView from '../modules/content/views/ContentHubView';
 import PortfolioListView from '../modules/portfolio/views/PortfolioListView';
 import RecognitionsView from '../modules/certificates/views/RecognitionsView';
 import LoginView from '../modules/client/views/LoginView';
-import ClientDashboardView from '../modules/client/views/ClientDashboardView';
 import AdminDashboardView from '../modules/admin/views/AdminDashboardView';
 import ProductDetailView from '../modules/products/views/ProductDetailView';
 
@@ -25,21 +22,15 @@ export default function AppRoutes() {
         <Route index element={<HomeView />} />
         <Route path="produtos" element={<ProductsListView />} />
         <Route path="produtos/:slug" element={<ProductDetailView />} />
-        <Route path="carrinho" element={<CartView />} />
         <Route path="servicos" element={<ServicesListView />} />
         <Route path="conteudo" element={<ContentHubView />} />
         <Route path="portfolio" element={<PortfolioListView />} />
         <Route path="certificados" element={<RecognitionsView />} />
+        {/* Internal Admin Login Route (no public nav links) */}
         <Route path="login" element={<LoginView />} />
-      </Route>
-
-      {/* Protected Client Area */}
-      <Route path="/cliente" element={<MainLayout />}>
-        <Route index element={
-          <PrivateRoute requiredRole="client">
-            <ClientDashboardView />
-          </PrivateRoute>
-        } />
+        {/* Redirect deprecated public client/cart URLs gracefully */}
+        <Route path="cliente" element={<Navigate to="/" replace />} />
+        <Route path="carrinho" element={<Navigate to="/produtos" replace />} />
       </Route>
 
       {/* Protected Admin Panel */}
