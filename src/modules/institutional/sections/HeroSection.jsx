@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ShoppingBag, MessageSquare, Volume2, VolumeX, Pause, Play, RotateCcw } from 'lucide-react';
 import { Button } from '../../../components/index';
+import heroCosmicBg from '../../../assets/hero-cosmic-bg.jpg';
 import styles from './HeroSection.module.css';
 
 export default function HeroSection({ settings }) {
@@ -92,6 +93,12 @@ export default function HeroSection({ settings }) {
     <section className={styles.hero} aria-label="Hero">
       {/* Cinematic TF Hub logo video stage */}
       <div className={styles.videoStage}>
+        <img
+          src={heroCosmicBg}
+          alt=""
+          className={styles.cosmicBackdrop}
+          aria-hidden="true"
+        />
         <video
           ref={videoRef}
           className={styles.bgVideo}
