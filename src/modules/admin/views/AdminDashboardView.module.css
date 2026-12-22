@@ -7,44 +7,158 @@
   overflow-x: hidden;
 }
 
-/* Tabs Bar */
-.tabs {
+/* Upload info banner (shown only on upload tabs) */
+.uploadNotice {
   display: flex;
-  gap: var(--spacing-xs);
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: var(--spacing-xs);
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  background: rgba(124, 58, 237, 0.08);
+  border: 1px solid rgba(244, 114, 182, 0.25);
+}
+
+/* Dashboard Overview */
+.overviewStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.overviewHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   flex-wrap: wrap;
 }
 
-.tabBtn {
-  padding: var(--spacing-sm) var(--spacing-md);
-  color: var(--text-secondary);
-  font-weight: 600;
-  border-radius: var(--radius-sm);
-  transition: all var(--transition-fast);
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  white-space: nowrap;
-  font-size: 0.88rem;
-}
-
-.tabBtn:hover {
+.overviewTitle {
+  font-size: 1.55rem;
+  font-weight: 800;
   color: var(--text-primary);
-  background-color: var(--bg-secondary);
+  margin: 0;
+  line-height: 1.2;
 }
 
-.activeTab {
-  color: var(--accent) !important;
-  background-color: var(--bg-tertiary);
-  border-bottom: 2px solid var(--accent);
+.overviewSubtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0.2rem 0 0;
+}
+
+/* Challenge highlight banner on Dashboard */
+.challengeBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.35rem 1.5rem;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at top right, rgba(244, 114, 182, 0.18), transparent 50%),
+    radial-gradient(circle at bottom left, rgba(124, 58, 237, 0.2), transparent 55%),
+    var(--bg-secondary);
+  border: 1px solid rgba(244, 114, 182, 0.35);
+  box-shadow: var(--shadow-md);
+  flex-wrap: wrap;
+}
+
+.challengeBannerInfo {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.challengeBannerEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.challengeBannerTitle {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.challengeBannerMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.challengeProgressRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.challengeProgressTrack {
+  flex: 1;
+  max-width: 320px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-tertiary);
+  overflow: hidden;
+}
+
+.challengeProgressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 0.35s ease;
+}
+
+.challengeProgressLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.challengeCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--accent-hover));
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.32);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.challengeCta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(244, 114, 182, 0.38);
 }
 
 /* Stats grid */
 .statsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: var(--spacing-lg);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
 }
 
 .statCard {
@@ -362,6 +476,12 @@
 }
 
 /* Responsive Rules for Mobile and Tablets */
+@media (max-width: 1100px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 992px) {
   .splitView {
     grid-template-columns: 1fr;
@@ -370,25 +490,13 @@
 }
 
 @media (max-width: 768px) {
-  .tabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 8px;
-    margin: 0 -0.5rem;
-    padding-left: 0.5rem;
-    padding-right: 0.5rem;
+  .challengeBanner {
+    padding: 1.1rem;
   }
 
-  .tabs::-webkit-scrollbar {
-    display: none;
-  }
-
-  .tabBtn {
-    padding: 8px 14px;
-    font-size: 0.84rem;
-    flex-shrink: 0;
+  .challengeCta {
+    width: 100%;
+    justify-content: center;
   }
 
   .filterBar {

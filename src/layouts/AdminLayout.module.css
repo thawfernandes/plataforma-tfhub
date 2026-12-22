@@ -9,7 +9,7 @@
 
 /* Sidebar for Desktop */
 .sidebar {
-  width: 260px;
+  width: 268px;
   background-color: var(--bg-secondary);
   border-right: 1px solid var(--border-color);
   display: flex;
@@ -24,23 +24,36 @@
 }
 
 .brand {
-  height: 70px;
+  height: 68px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 var(--spacing-lg);
+  padding: 0 1.25rem;
   border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
 }
 
 .logo {
   font-weight: 800;
-  font-size: 1.25rem;
-  letter-spacing: -0.5px;
-  color: var(--accent);
+  font-size: 1.2rem;
+  letter-spacing: -0.4px;
+  color: var(--text-primary);
   text-decoration: none;
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.logoTag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: var(--accent-light);
+  border: 1px solid rgba(244, 114, 182, 0.35);
+  padding: 2px 7px;
+  border-radius: 999px;
 }
 
 .closeMobileSidebar {
@@ -61,23 +74,39 @@
 
 .nav {
   flex-grow: 1;
-  padding: var(--spacing-md) 0;
+  padding: 1rem 0.75rem;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 1.15rem;
+}
+
+.navGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.navGroupTitle {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  padding: 0 0.75rem 0.35rem;
 }
 
 .navLink {
   display: flex;
   align-items: center;
-  gap: var(--spacing-sm);
-  padding: 10px var(--spacing-lg);
+  gap: 0.65rem;
+  padding: 9px 0.75rem;
   color: var(--text-secondary);
   font-weight: 500;
-  font-size: 0.92rem;
+  font-size: 0.89rem;
   text-decoration: none;
   transition: all var(--transition-fast);
-  border-left: 3px solid transparent;
+  border-radius: 10px;
+  border: 1px solid transparent;
 }
 
 .navLink:hover {
@@ -85,33 +114,60 @@
   background-color: var(--bg-tertiary);
 }
 
+.navIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.navLabel {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.navBadge {
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--accent-hover));
+  padding: 2px 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
 .activeLink {
   color: var(--accent) !important;
-  background-color: rgba(212, 175, 55, 0.08);
-  border-left: 3px solid var(--accent);
+  background: linear-gradient(90deg, var(--primary-light), var(--accent-light));
+  border-color: rgba(244, 114, 182, 0.3);
   font-weight: 700;
 }
 
 .footerActions {
-  padding: var(--spacing-md) 0;
+  padding: 0.75rem;
   border-top: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
+  flex-shrink: 0;
 }
 
 .logoutBtn {
   display: flex;
   align-items: center;
-  gap: var(--spacing-sm);
-  padding: 10px var(--spacing-lg);
+  gap: 0.65rem;
+  padding: 9px 0.75rem;
   color: var(--danger);
   font-weight: 500;
-  font-size: 0.92rem;
+  font-size: 0.89rem;
   width: 100%;
   text-align: left;
   background: transparent;
   border: none;
+  border-radius: 10px;
   cursor: pointer;
   transition: background-color var(--transition-fast);
 }
@@ -122,17 +178,17 @@
 
 /* Main Content Area */
 .mainContent {
-  margin-left: 260px;
+  margin-left: 268px;
   flex-grow: 1;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  width: calc(100% - 260px);
+  width: calc(100% - 268px);
   max-width: 100%;
 }
 
 .topbar {
-  height: 70px;
+  height: 68px;
   background-color: var(--bg-secondary);
   border-bottom: 1px solid var(--border-color);
   display: flex;
@@ -149,6 +205,11 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
+}
+
+.pageTitleWrap {
+  min-width: 0;
 }
 
 .menuToggle {
@@ -162,6 +223,7 @@
   align-items: center;
   justify-content: center;
   transition: all 0.2s ease;
+  flex-shrink: 0;
 }
 
 .menuToggle:hover {
@@ -170,16 +232,24 @@
 }
 
 .topbarLeft h2 {
-  font-size: 1.25rem;
+  font-size: 1.18rem;
   font-weight: 700;
   margin: 0;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .topbarRight {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
+}
+
+.pwaCompactWrap {
+  display: flex;
+  align-items: center;
 }
 
 .adminProfile {
@@ -189,8 +259,8 @@
 }
 
 .avatar {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--border-color);
@@ -202,15 +272,15 @@
 }
 
 .name {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
   line-height: 1.2;
 }
 
 .role {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--accent);
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
 }
 
@@ -234,7 +304,7 @@
     bottom: 0;
     left: 0;
     width: 280px;
-    max-width: 82vw;
+    max-width: 84vw;
     transform: translateX(-100%);
     box-shadow: none;
     z-index: 1000;
@@ -273,20 +343,25 @@
   }
 
   .topbarLeft h2 {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
   }
 
   .viewWrapper {
-    padding: 1rem 0.75rem;
+    padding: 1rem;
   }
 }
 
-@media (max-width: 576px) {
+@media (max-width: 640px) {
   .topbar {
     padding: 0 0.75rem;
+    gap: 8px;
   }
 
   .topbarLeft h2 {
+    font-size: 0.96rem;
+  }
+
+  .pwaCompactWrap {
     display: none;
   }
 
@@ -300,6 +375,6 @@
   }
 
   .viewWrapper {
-    padding: 0.75rem 0.5rem;
+    padding: 0.85rem 0.65rem;
   }
 }

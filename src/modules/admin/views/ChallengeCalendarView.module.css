@@ -1,0 +1,871 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* ─── Hero / Header Card ─────────────────────────────────────────────────── */
+.heroCard {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at top right, rgba(244, 114, 182, 0.16), transparent 45%),
+    radial-gradient(circle at bottom left, rgba(124, 58, 237, 0.2), transparent 50%),
+    var(--bg-secondary);
+  border: 1px solid rgba(244, 114, 182, 0.28);
+  box-shadow: var(--shadow-md);
+}
+
+.heroTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-light);
+  border: 1px solid rgba(244, 114, 182, 0.35);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+}
+
+.title {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.titleAccent {
+  background: linear-gradient(90deg, var(--accent), #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  margin-top: 0.4rem;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.handleBadge {
+  font-weight: 700;
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+}
+
+.heroActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.savedChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: var(--success);
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.resetBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: all var(--transition-fast);
+}
+
+.resetBtn:hover {
+  color: var(--danger);
+  border-color: rgba(239, 68, 68, 0.5);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+/* ─── Rules Strip ────────────────────────────────────────────────────────── */
+.rulesStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  align-items: center;
+}
+
+.rulesLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-right: 0.25rem;
+}
+
+.rulePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.ruleDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ruleHint {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-left: auto;
+}
+
+/* ─── Top Stats Panel ────────────────────────────────────────────────────── */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.statCard {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.statCard:hover {
+  border-color: rgba(244, 114, 182, 0.4);
+  transform: translateY(-1px);
+}
+
+.statCardLevel {
+  background:
+    linear-gradient(135deg, rgba(124, 58, 237, 0.16), rgba(244, 114, 182, 0.12)),
+    var(--bg-secondary);
+  border-color: rgba(244, 114, 182, 0.38);
+}
+
+.statHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.statLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.statIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-tertiary);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.statValue {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.statValueSmall {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.statSub {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.progressTrack {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-tertiary);
+  overflow: hidden;
+  margin-top: 0.25rem;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 0.35s ease;
+}
+
+.progressFillSuccess {
+  background: linear-gradient(90deg, #10b981, #34d399);
+}
+
+/* ─── Filter & Controls Bar ──────────────────────────────────────────────── */
+.controlsBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.filterGroup {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.filterBtn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-fast);
+}
+
+.filterBtn:hover {
+  color: var(--text-primary);
+  border-color: var(--text-muted);
+}
+
+.filterBtnActive {
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--accent-hover));
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+}
+
+.jumpTodayBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-light);
+  border: 1px solid rgba(244, 114, 182, 0.35);
+  transition: all var(--transition-fast);
+}
+
+.jumpTodayBtn:hover {
+  background: rgba(244, 114, 182, 0.2);
+}
+
+/* ─── Week Section ───────────────────────────────────────────────────────── */
+.weeksList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.weekSection {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color var(--transition-fast);
+}
+
+.weekSectionComplete {
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.weekHeader {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-secondary);
+  text-align: left;
+  cursor: pointer;
+  flex-wrap: wrap;
+  transition: background-color var(--transition-fast);
+}
+
+.weekHeader:hover {
+  background: var(--bg-tertiary);
+}
+
+.weekHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.weekBadge {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  background: var(--primary-light);
+  color: var(--accent);
+  border: 1px solid rgba(124, 58, 237, 0.35);
+  flex-shrink: 0;
+}
+
+.weekBadgeComplete {
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--success);
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.weekTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.weekTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.weekCompleteTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--success);
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.weekMeta {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.weekHeaderRight {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.weekMiniStats {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.miniStat {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.miniStatGood {
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.weekProgressWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 118px;
+}
+
+.weekProgressCount {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.weekProgressBar {
+  width: 66px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bg-tertiary);
+  overflow: hidden;
+}
+
+.chevron {
+  color: var(--text-muted);
+  transition: transform var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* ─── Days Grid ──────────────────────────────────────────────────────────── */
+.daysGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap: 0.9rem;
+  padding: 0 1.25rem 1.25rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.15rem;
+}
+
+.dayCard {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 13px;
+  padding: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.dayCard:hover {
+  border-color: rgba(124, 58, 237, 0.5);
+}
+
+.dayCardToday {
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 0 0 1px rgba(244, 114, 182, 0.25), 0 8px 24px rgba(244, 114, 182, 0.14);
+  background:
+    linear-gradient(180deg, rgba(244, 114, 182, 0.08), transparent 45%),
+    var(--bg-primary);
+}
+
+.dayCardCompleted {
+  border-color: rgba(16, 185, 129, 0.48);
+  background:
+    linear-gradient(180deg, rgba(16, 185, 129, 0.08), transparent 45%),
+    var(--bg-primary);
+}
+
+.dayCardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.dayNumberRow {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.dayNumber {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.todayBadge {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--accent-hover));
+  color: #fff;
+}
+
+.dayDate {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  text-transform: capitalize;
+}
+
+.checkCircleBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  background: var(--bg-secondary);
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.checkCircleBtn:hover {
+  border-color: var(--success);
+  color: rgba(16, 185, 129, 0.5);
+}
+
+.checkCircleBtnDone {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+}
+
+/* Format Pills */
+.formatRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.formatPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.formatPill:hover {
+  color: var(--text-primary);
+  border-color: var(--text-muted);
+}
+
+.formatPillActive {
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.formatReelActive {
+  background: linear-gradient(135deg, #ec4899, #f472b6);
+}
+
+.formatStoriesActive {
+  background: linear-gradient(135deg, #7c3aed, #a78bfa);
+}
+
+.formatCarrosselActive {
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+}
+
+/* Note Textarea */
+.noteInput {
+  width: 100%;
+  min-height: 68px;
+  resize: vertical;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 0.83rem;
+  line-height: 1.45;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.noteInput::placeholder {
+  color: var(--text-muted);
+}
+
+.noteInput:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.2);
+}
+
+/* Complete Toggle Button */
+.completeBtn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+  margin-top: auto;
+}
+
+.completeBtn:hover {
+  border-color: var(--success);
+  color: var(--success);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.completeBtnDone {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.5);
+  color: var(--success);
+}
+
+/* Empty filter message */
+.emptyFiltered {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ─── Celebration Modal + Confetti ───────────────────────────────────────── */
+.celebrationOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(8, 6, 14, 0.78);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  animation: fadeIn 0.2s ease;
+}
+
+.celebrationCard {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 22px;
+  padding: 2rem 1.75rem;
+  text-align: center;
+  background:
+    radial-gradient(circle at top, rgba(244, 114, 182, 0.24), transparent 55%),
+    var(--bg-secondary);
+  border: 1.5px solid rgba(244, 114, 182, 0.5);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  animation: popIn 0.35s cubic-bezier(0.2, 0.9, 0.25, 1.2);
+}
+
+.celebrationTrophy {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  box-shadow: 0 0 32px rgba(244, 114, 182, 0.45);
+}
+
+.celebrationTag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+
+.celebrationTitle {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 0.45rem;
+  line-height: 1.2;
+}
+
+.celebrationDesc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin: 0 0 1.4rem;
+  line-height: 1.5;
+}
+
+.celebrationBtn {
+  width: 100%;
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--accent-hover));
+  box-shadow: 0 8px 22px rgba(124, 58, 237, 0.35);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.celebrationBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(244, 114, 182, 0.4);
+}
+
+.confettiLayer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.confettiPiece {
+  position: absolute;
+  top: -14px;
+  width: 10px;
+  height: 14px;
+  border-radius: 3px;
+  opacity: 0.95;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.84) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(720deg);
+    opacity: 0.1;
+  }
+}
+
+/* ─── Responsive Breakpoints ──────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .heroCard {
+    padding: 1.15rem;
+    border-radius: 14px;
+  }
+
+  .ruleHint {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .statCard {
+    padding: 0.9rem;
+  }
+
+  .statValue {
+    font-size: 1.25rem;
+  }
+
+  .statIcon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .weekHeader {
+    padding: 0.9rem 1rem;
+  }
+
+  .weekHeaderRight {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .daysGrid {
+    grid-template-columns: 1fr;
+    padding: 0.9rem 1rem 1rem;
+  }
+}

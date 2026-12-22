@@ -7,12 +7,18 @@ import { thumbnailService } from '../../../services/thumbnailService';
 import {
   ShoppingBag, Briefcase, Award,
   HelpCircle, MessageSquare, Trash2, Edit2, Save, Check, X,
-  Search, Eye, Send, FileText, Settings, Download, ExternalLink, Info
+  Search, Eye, Send, FileText, Settings, Download, ExternalLink, Info,
+  Flame, Trophy, ArrowRight, CalendarCheck
 } from 'lucide-react';
 import { ConfirmDialog, useToast, PwaInstallPrompt } from '../../../components/index';
 import MediaField from '../../../components/MediaField/MediaField';
 import { useResolvedMedia } from '../../../hooks/useResolvedMedia';
+import ChallengeCalendarView from './ChallengeCalendarView';
+import { getChallengeSummary } from '../utils/challengeCalendar';
 import styles from './AdminDashboardView.module.css';
+
+const formatBRL = (value) =>
+  Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
 function ResolvedThumb({ src, alt, style }) {
   const resolved = useResolvedMedia(src);
@@ -52,6 +58,7 @@ export default function AdminDashboardView() {
   const [team, setTeam]                   = useState([]);
   const [orders, setOrders]               = useState([]);
   const [stats, setStats]                 = useState({ productsCount: 0, ordersCount: 0, quotesCount: 0, revenue: 0 });
+  const [challengeSummary, setChallengeSummary] = useState(() => getChallengeSummary());
 
   // Confirm dialog state
   const [confirmState, setConfirmState] = useState({ open: false, key: null, id: null, loading: false });
@@ -130,7 +137,8 @@ export default function AdminDashboardView() {
   // Sync activeTab with current URL route
   useEffect(() => {
     const path = location.pathname;
-    if (path.includes('/admin/produtos')) setActiveTab('products');
+    if (path.includes('/admin/desafio') || path.includes('/admin/calendario')) setActiveTab('challenge');
+    else if (path.includes('/admin/produtos')) setActiveTab('products');
     else if (path.includes('/admin/pedidos') || path.includes('/admin/solicitacoes')) setActiveTab('orders');
     else if (path.includes('/admin/servicos') || path.includes('/admin/orcamentos')) setActiveTab('quotes');
     else if (path.includes('/admin/conteudo')) setActiveTab('content');
@@ -140,29 +148,11 @@ export default function AdminDashboardView() {
     else if (path.includes('/admin/depoimentos')) setActiveTab('testimonials');
     else if (path.includes('/admin/faq')) setActiveTab('faq');
     else if (path.includes('/admin/configuracoes')) setActiveTab('settings');
-    else setActiveTab('stats');
-  }, [location.pathname]);
-
-  const handleTabChange = (tab) => {
-    setActiveTab(tab);
-    resetForm();
-    const routeMap = {
-      stats: '/admin',
-      products: '/admin/produtos',
-      orders: '/admin/pedidos',
-      quotes: '/admin/servicos',
-      content: '/admin/conteudo',
-      portfolio: '/admin/portfolio',
-      team: '/admin/equipe',
-      recognitions: '/admin/certificados',
-      testimonials: '/admin/depoimentos',
-      faq: '/admin/faq',
-      settings: '/admin/configuracoes'
-    };
-    if (routeMap[tab] && location.pathname !== routeMap[tab]) {
-      navigate(routeMap[tab]);
+    else {
+      setActiveTab('stats');
+      setChallengeSummary(getChallengeSummary());
     }
-  };
+  }, [location.pathname]);
 
   useEffect(() => { loadAllData(); }, []);
 
@@ -459,87 +449,109 @@ export default function AdminDashboardView() {
     return matchesSearch && matchesStatus && matchesProduct && matchesDate;
   });
 
+  const showUploadHint = ['products', 'content', 'portfolio'].includes(activeTab);
+
   return (
     <div className={styles.adminDashboard}>
-      {/* PWA Mobile Installation Card */}
-      <PwaInstallPrompt />
-
-      {/* Quick-edit live site bar & upload info */}
-      <div style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: '0.75rem',
-        padding: '0.85rem 1.1rem',
-        marginBottom: '1rem',
-        borderRadius: '12px',
-        background: 'rgba(124, 58, 237, 0.1)',
-        border: '1px solid rgba(244, 114, 182, 0.28)'
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
+      {/* Upload info only where media uploads are used */}
+      {showUploadHint && (
+        <div className={styles.uploadNotice}>
           <Info size={16} style={{ color: 'var(--accent)', flexShrink: 0 }} />
           <span>
-            Agora você pode enviar <strong>PNG / JPG</strong>, vídeos <strong>MP4</strong> direto do celular/PC ou colar links de sites. Arquivos enviados ficam salvos neste navegador; links online aparecem em qualquer dispositivo.
+            Envie <strong>PNG / JPG</strong>, vídeos <strong>MP4</strong> direto do celular/PC ou cole links online. Arquivos enviados ficam salvos neste navegador; links online aparecem em qualquer dispositivo.
           </span>
         </div>
-        <Link
-          to="/"
-          className="btn btn-primary btn-sm"
-          style={{ gap: '6px', whiteSpace: 'nowrap', textDecoration: 'none' }}
-        >
-          <ExternalLink size={14} />
-          <span>Abrir site ao vivo</span>
-        </Link>
-      </div>
+      )}
 
-      {/* Tabs */}
-      <div className={styles.tabs}>
-        {['stats','products','orders','content','portfolio','team','recognitions','quotes','faq','testimonials','settings'].map(tab => (
-          <button
-            key={tab}
-            className={`${styles.tabBtn} ${activeTab === tab ? styles.activeTab : ''}`}
-            onClick={() => handleTabChange(tab)}
-          >
-            {{ 
-              stats:'Estatísticas', 
-              products:'Produtos', 
-              orders: 'Solicitações',
-              content:'Conteúdo', 
-              portfolio:'Portfólio', 
-              team:'Equipe', 
-              recognitions:'Certificações', 
-              quotes:'Orçamentos', 
-              faq:'FAQ', 
-              testimonials:'Depoimentos',
-              settings: 'Configurações'
-            }[tab]}
-          </button>
-        ))}
-      </div>
+      {/* Calendário do Desafio — TF Hub */}
+      {activeTab === 'challenge' && <ChallengeCalendarView />}
 
-      {/* Stats */}
+      {/* Dashboard (Overview) */}
       {activeTab === 'stats' && (
-        <div className={styles.statsGrid}>
-          <div className={`${styles.statCard} card`}>
-            <ShoppingBag size={32} style={{ color: 'var(--accent)' }} />
-            <h4>Total de Produtos</h4>
-            <span className={styles.statValue}>{stats.productsCount}</span>
+        <div className={styles.overviewStack}>
+          <div className={styles.overviewHeader}>
+            <div>
+              <h1 className={styles.overviewTitle}>Visão Geral</h1>
+              <p className={styles.overviewSubtitle}>
+                Resumo rápido da Plataforma TF Hub e do seu desafio no Instagram.
+              </p>
+            </div>
+            <Link to="/" className="btn btn-secondary" style={{ gap: '6px', whiteSpace: 'nowrap', fontSize: '0.86rem' }}>
+              <ExternalLink size={15} />
+              <span>Ver site</span>
+            </Link>
           </div>
-          <div className={`${styles.statCard} card`}>
-            <Briefcase size={32} style={{ color: 'var(--success)' }} />
-            <h4>Orçamentos Recebidos</h4>
-            <span className={styles.statValue}>{stats.quotesCount}</span>
+
+          {/* Highlight Card — Calendário do Desafio */}
+          <div className={styles.challengeBanner}>
+            <div className={styles.challengeBannerInfo}>
+              <span className={styles.challengeBannerEyebrow}>
+                <Flame size={13} />
+                Desafio de Constância • @tfhub.design
+              </span>
+              <h3 className={styles.challengeBannerTitle}>
+                Calendário do Desafio — 30 dias
+              </h3>
+              <p className={styles.challengeBannerMeta}>
+                <span>
+                  <Trophy size={13} style={{ verticalAlign: '-2px', marginRight: '4px', color: 'var(--accent)' }} />
+                  <strong>Nível {challengeSummary.level}</strong> ({challengeSummary.levelTitle})
+                </span>
+                <span>•</span>
+                <span>
+                  <CalendarCheck size={13} style={{ verticalAlign: '-2px', marginRight: '4px', color: 'var(--accent)' }} />
+                  {challengeSummary.todayInfo.status === 'active'
+                    ? `Dia ${challengeSummary.todayInfo.dayNumber} de 30`
+                    : challengeSummary.todayInfo.status === 'before'
+                      ? `Começa em ${challengeSummary.todayInfo.daysUntilStart} dias`
+                      : 'Ciclo encerrado'}
+                </span>
+                <span>•</span>
+                <span>
+                  Semana: <strong>{challengeSummary.weekCompleted}/{challengeSummary.weekTotal}</strong> dias
+                </span>
+              </p>
+              <div className={styles.challengeProgressRow}>
+                <div className={styles.challengeProgressTrack}>
+                  <div
+                    className={styles.challengeProgressFill}
+                    style={{ width: `${challengeSummary.totalPercent}%` }}
+                  />
+                </div>
+                <span className={styles.challengeProgressLabel}>
+                  {challengeSummary.completedTotal}/30 ({challengeSummary.totalPercent}%)
+                </span>
+              </div>
+            </div>
+
+            <Link to="/admin/desafio" className={styles.challengeCta}>
+              <span>Abrir Calendário</span>
+              <ArrowRight size={16} />
+            </Link>
           </div>
-          <div className={`${styles.statCard} card`}>
-            <Award size={32} style={{ color: 'var(--warning)' }} />
-            <h4>Solicitações Vendas</h4>
-            <span className={styles.statValue}>{stats.ordersCount}</span>
-          </div>
-          <div className={`${styles.statCard} card`}>
-            <span style={{ fontSize: '1.25rem', color: 'var(--accent)', fontWeight: 'bold' }}>R$</span>
-            <h4>Receita Confirmada</h4>
-            <span className={styles.statValue}>R$ {stats.revenue.toFixed(2)}</span>
+
+          {/* KPI Cards */}
+          <div className={styles.statsGrid}>
+            <div className={`${styles.statCard} card`}>
+              <ShoppingBag size={28} style={{ color: 'var(--accent)' }} />
+              <h4>Total de Produtos</h4>
+              <span className={styles.statValue}>{stats.productsCount}</span>
+            </div>
+            <div className={`${styles.statCard} card`}>
+              <Briefcase size={28} style={{ color: 'var(--success)' }} />
+              <h4>Orçamentos Recebidos</h4>
+              <span className={styles.statValue}>{stats.quotesCount}</span>
+            </div>
+            <div className={`${styles.statCard} card`}>
+              <Award size={28} style={{ color: 'var(--warning)' }} />
+              <h4>Solicitações de Vendas</h4>
+              <span className={styles.statValue}>{stats.ordersCount}</span>
+            </div>
+            <div className={`${styles.statCard} card`}>
+              <span style={{ fontSize: '1.15rem', color: 'var(--accent)', fontWeight: '800' }}>R$</span>
+              <h4>Receita Confirmada</h4>
+              <span className={styles.statValue}>{formatBRL(stats.revenue)}</span>
+            </div>
           </div>
         </div>
       )}
@@ -557,7 +569,7 @@ export default function AdminDashboardView() {
                     <tr key={prod.id}>
                       <td>{prod.name}</td>
                       <td style={{ textTransform: 'capitalize' }}>{prod.type}</td>
-                      <td>R$ {prod.price.toFixed(2)}</td>
+                      <td>{formatBRL(prod.price)}</td>
                       <td>
                         <button onClick={() => handleEdit(prod, 'product')} className={styles.editBtn}><Edit2 size={16} /></button>
                         <button onClick={() => handleDelete('products', prod.id)} className={styles.deleteBtn}><Trash2 size={16} /></button>
@@ -706,7 +718,7 @@ export default function AdminDashboardView() {
                           <span style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{order.clientEmail}</span>
                         </td>
                         <td>{order.items[0]?.name}</td>
-                        <td>R$ {order.total.toFixed(2)}</td>
+                        <td>{formatBRL(order.total)}</td>
                         <td>{new Date(order.createdAt).toLocaleDateString('pt-BR')}</td>
                         <td>
                           <span className={`${styles.statusBadge} ${getStatusBadgeClass(order.status)}`}>
@@ -733,10 +745,13 @@ export default function AdminDashboardView() {
         </div>
       )}
 
-      {/* Configurações Globais (Contrato e chaves APIs) */}
+      {/* Configurações Globais (App Mobile + Contrato + APIs) */}
       {activeTab === 'settings' && (
-        <div className="card" style={{ maxWidth: '800px', margin: '0 auto' }}>
-          <h3>Definições da Plataforma & APIs</h3>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', maxWidth: '860px', margin: '0 auto', width: '100%' }}>
+          <PwaInstallPrompt />
+
+          <div className="card">
+            <h3>Definições da Plataforma & APIs</h3>
           <form onSubmit={handleSaveSettings} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-md)', marginTop: 'var(--spacing-md)' }}>
             
             <h4 style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '4px', color: 'var(--accent)' }}>Aparência</h4>
@@ -839,6 +854,7 @@ export default function AdminDashboardView() {
               <span>Salvar Configurações Globais</span>
             </button>
           </form>
+          </div>
         </div>
       )}
 
@@ -1455,7 +1471,7 @@ export default function AdminDashboardView() {
               <div>
                 <h4 style={{ color: 'var(--accent)', borderBottom: '1px solid var(--border-color)', paddingBottom: '4px' }}>Produto e Valores</h4>
                 <p><strong>Item Adquirido:</strong> {selectedOrder.items[0]?.name}</p>
-                <p><strong>Valor Total:</strong> R$ {selectedOrder.total.toFixed(2)}</p>
+                <p><strong>Valor Total:</strong> {formatBRL(selectedOrder.total)}</p>
                 <p><strong>Tipo de Pagamento:</strong> {selectedOrder.paymentType === 'mercado_pago' ? 'Mercado Pago (Automático)' : 'PIX Manual'}</p>
                 <p style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <strong>Status Atual:</strong>

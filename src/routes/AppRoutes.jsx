@@ -40,6 +40,8 @@ export default function AppRoutes() {
         </PrivateRoute>
       }>
         <Route index element={<AdminDashboardView />} />
+        <Route path="desafio" element={<AdminDashboardView />} />
+        <Route path="calendario" element={<Navigate to="/admin/desafio" replace />} />
         <Route path="produtos" element={<AdminDashboardView />} />
         <Route path="pedidos" element={<AdminDashboardView />} />
         <Route path="servicos" element={<AdminDashboardView />} />
